@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rental Manager</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--bd:#e3e6ea;--ac:#0f766e;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--tx:#e8eaed;--mut:#9aa3ad;--bd:#2b323b;--ac:#2dd4bf;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:14px}h1{font-size:19px;margin:0}h2{font-size:16px;margin:0 0 10px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.on{border-color:var(--ac);color:var(--ac);font-weight:600}button.s{padding:4px 8px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}.stat span{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:500;font-size:13px}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:5}.modal .card{width:100%;max-width:540px}
+.login{max-width:360px;margin:12vh auto}#contract{display:none}#contract .doc{background:#fff;color:#000;padding:30px;font:14px/1.6 Georgia,serif}
+@media print{body.printing .wrap,body.printing .modal{display:none!important}body.printing #contract{display:block}body{background:#fff}}
+</style></head><body>
+<div class="wrap" id="app"></div><div id="contract"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tok=null,ME=null,ST=null,T=[],P=[],U=[],tab='dash',timer;
+try{tok=sessionStorage.getItem('tk')}catch(e){}
+const today=()=>new Date().toISOString().slice(0,10);
+const addM=(d,m)=>{const x=new Date(d+'T00:00:00Z'),day=x.getUTCDate();x.setUTCMonth(x.getUTCMonth()+m);if(x.getUTCDate()<day)x.setUTCDate(0);return x.toISOString().slice(0,10)};
+const days=d=>Math.round((new Date(d+'T00:00:00Z')-new Date(today()+'T00:00:00Z'))/864e5);
+const fmt=d=>d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):'—';
+const money=n=>'TZS '+Number(n||0).toLocaleString();
+const nm=t=>[t.first_name,t.second_name,t.last_name].join(' ');
+const last=id=>P.filter(p=>p.tenant_id===id).sort((a,b)=>b.end_date.localeCompare(a.end_date))[0];
+function status(t){const p=last(t.id);if(!p)return{k:'No payment',c:'mut',d:null};const d=days(p.end_date);
+ if(d<0)return{k:'Overdue '+(-d)+'d',c:'bad',d:p.end_date};if(d<=14)return{k:'Due in '+d+'d',c:'warn',d:p.end_date};return{k:'Active',c:'ok',d:p.end_date}}
+async function api(m,u,b){const r=await fetch('/api'+u,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+ if(r.status===401&&tok&&u!=='/login'){logout();throw new Error('Session expired')}
+ if(!r.ok){let d={};try{d=await r.json()}catch(e){}const x=d.detail;throw new Error(typeof x==='string'?x:Array.isArray(x)?'Check the form fields.':'Request failed')}
+ return r.status===204?null:r.json()}
+function setTok(t){tok=t;try{t?sessionStorage.setItem('tk',t):sessionStorage.removeItem('tk')}catch(e){}}
+function logout(){setTok(null);ME=null;render()}
+function idle(){clearTimeout(timer);timer=setTimeout(logout,15*60*1000)}
+document.addEventListener('click',()=>tok&&idle());
+async function load(){[T,P]=await Promise.all([api('GET','/tenants'),api('GET','/payments')]);if(ME.role==='owner')U=await api('GET','/users')}
+async function render(){
+ const a=$('#app');
+ try{ST=await api('GET','/status');if(tok&&!ME)ME=await api('GET','/me')}catch(e){if(tok){logout();return}a.innerHTML='<p class="bad">Cannot reach server.</p>';return}
+ if(ST.needs_setup){a.innerHTML=`<div class="card login"><h1>Set up Rental Manager</h1><p class="mut">Create the owner account.</p>
+ <label>Business name</label><input id="b"><label>Username</label><input id="u" autocomplete="username"><label>Password (min 8)</label><input id="p" type="password" autocomplete="new-password">
+ <p><button class="p" onclick="doSetup()">Create account</button></p><p id="err" class="bad"></p></div>`;return}
+ if(!tok||!ME){a.innerHTML=`<div class="card login"><h1>${esc(ST.business)}</h1><p class="mut">Sign in</p>
+ <label>Username</label><input id="u" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+ <p><button class="p" onclick="doLogin()">Log in</button></p><p id="err" class="bad"></p></div>`;return}
+ idle();try{await load()}catch(e){return}
+ const tabs=[['dash','Dashboard'],['ten','Clients'],['pay','Payments']];if(ME.role==='owner')tabs.push(['usr','Users']);
+ a.innerHTML=`<div class="bar"><h1>${esc(ME.business)}</h1><div><span class="mut">${esc(ME.username)} (${ME.role})</span> <button class="s" onclick="logout()">Log out</button></div></div>
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('')}</div><div id="v"></div>`;
+ ({dash,ten,pay,usr})[tab]()}
+async function doSetup(){try{const r=await api('POST','/setup',{business:$('#b').value,username:$('#u').value,password:$('#p').value});setTok(r.token);render()}catch(e){$('#err').textContent=e.message}}
+async function doLogin(){try{const r=await api('POST','/login',{username:$('#u').value,password:$('#p').value});setTok(r.token);render()}catch(e){$('#err').textContent=e.message}}
+
+function dash(){
+ const ts=T.map(t=>({t,s:status(t)})),od=ts.filter(x=>x.s.c==='bad'),soon=ts.filter(x=>x.s.c==='warn');
+ const inc=P.filter(p=>p.paid_on.slice(0,7)===today().slice(0,7)).reduce((a,p)=>a+p.amount,0);
+ const rows=ts.filter(x=>x.s.d).sort((a,b)=>a.s.d.localeCompare(b.s.d));
+ $('#v').innerHTML=`<div class="grid"><div class="stat"><b>${T.length}</b><span>Clients</span></div><div class="stat"><b class="bad">${od.length}</b><span>Overdue</span></div><div class="stat"><b class="warn">${soon.length}</b><span>Due in 14 days</span></div><div class="stat"><b>${money(inc)}</b><span>Collected this month</span></div></div>
+ <div class="card"><h2>Rent due dates</h2><div class="tw"><table><tr><th>Client</th><th>House</th><th>Last paid</th><th>Contract ends / due</th><th>Status</th></tr>
+ ${rows.map(({t,s})=>{const p=last(t.id);return`<tr><td>${esc(nm(t))}</td><td>${esc(t.house_number)}</td><td>${fmt(p.paid_on)}</td><td>${fmt(p.end_date)}</td><td><span class="tag ${s.c}">${s.k}</span></td></tr>`}).join('')||'<tr><td colspan=5 class="mut">No payments yet.</td></tr>'}</table></div></div>`}
+
+function ten(){$('#v').innerHTML=`<div class="bar"><h2>Clients</h2><button class="p" onclick="tForm()">+ Add client</button></div><div class="card tw"><table><tr><th>Name</th><th>ID / Passport</th><th>House</th><th>Phone</th><th>Rent/mo</th><th>Status</th><th></th></tr>
+ ${T.map(t=>{const s=status(t);return`<tr><td>${esc(nm(t))}</td><td>${esc(t.id_type)}: ${esc(t.id_number)}</td><td>${esc(t.house_number)}</td><td>${esc(t.phone)}</td><td>${money(t.monthly_rent)}</td><td><span class="tag ${s.c}">${s.k}</span></td>
+ <td><button class="s p" onclick="pForm(${t.id})">Record rent</button> <button class="s" onclick="tForm(${t.id})">Edit</button>${ME.role==='owner'?` <button class="s" onclick="delT(${t.id})">Delete</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=7 class="mut">No clients yet.</td></tr>'}</table></div>`}
+function modal(h){const m=document.createElement('div');m.className='modal';m.id='m';m.innerHTML='<div class="card">'+h+'</div>';document.body.appendChild(m)}
+const closeM=()=>$('#m')?.remove();
+function tForm(id){const t=T.find(x=>x.id===id)||{id_type:'National ID (NIDA)'};
+ modal(`<h2>${id?'Edit':'New'} client</h2><div class="row"><div><label>First name *</label><input id="fn" value="${esc(t.first_name)}"></div><div><label>Second name *</label><input id="mn" value="${esc(t.second_name)}"></div><div><label>Last name *</label><input id="ln" value="${esc(t.last_name)}"></div></div>
+ <div class="row"><div><label>ID type *</label><select id="idt"><option ${t.id_type.startsWith('National')?'selected':''}>National ID (NIDA)</option><option ${t.id_type==='Passport'?'selected':''}>Passport</option></select></div><div><label>ID / passport number *</label><input id="idn" value="${esc(t.id_number)}"></div></div>
+ <div class="row"><div><label>House number *</label><input id="hn" value="${esc(t.house_number)}"></div><div><label>Phone</label><input id="ph" value="${esc(t.phone)}"></div><div><label>Monthly rent (TZS) *</label><input id="rent" type="number" value="${t.monthly_rent||''}"></div></div>
+ <p><button class="p" onclick="saveT(${id||0})">Save</button> <button onclick="closeM()">Cancel</button></p><p id="e2" class="bad"></p>`)}
+async function saveT(id){const g=k=>$('#'+k).value.trim();const o={first_name:g('fn'),second_name:g('mn'),last_name:g('ln'),id_type:g('idt'),id_number:g('idn'),house_number:g('hn'),phone:g('ph'),monthly_rent:+g('rent')};
+ try{await api(id?'PUT':'POST','/tenants'+(id?'/'+id:''),o);closeM();render()}catch(e){$('#e2').textContent=e.message}}
+async function delT(id){if(!confirm('Delete this client and all their payments?'))return;await api('DELETE','/tenants/'+id);render()}
+
+function pForm(id){const t=T.find(x=>x.id===id),lp=last(id),st=lp&&days(lp.end_date)>=0?lp.end_date:today();
+ modal(`<h2>Record rent: ${esc(nm(t))} (House ${esc(t.house_number)})</h2><div class="row"><div><label>Payment date</label><input id="pd" type="date" value="${today()}"></div><div><label>Contract period</label><select id="pm" onchange="calc()"><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></div></div>
+ <div class="row"><div><label>Contract start</label><input id="ps" type="date" value="${st}" onchange="calc()"></div><div><label>Amount (TZS)</label><input id="pa" type="number"></div></div>
+ <p id="pe" class="mut"></p><p><button class="p" onclick="saveP(${id})">Save &amp; make contract</button> <button onclick="closeM()">Cancel</button></p><p id="e2" class="bad"></p><input type="hidden" id="rr" value="${t.monthly_rent}">`);calc()}
+function calc(){const m=+$('#pm').value;$('#pa').value=$('#rr').value*m;$('#pe').textContent='Contract ends / next payment due: '+fmt(addM($('#ps').value,m))}
+async function saveP(tid){try{const p=await api('POST','/payments',{tenant_id:tid,paid_on:$('#pd').value,start_date:$('#ps').value,months:+$('#pm').value,amount:+$('#pa').value});closeM();await render();contract(p)}catch(e){$('#e2').textContent=e.message}}
+
+function pay(){$('#v').innerHTML=`<div class="card tw"><h2>Payment history</h2><table><tr><th>No.</th><th>Client</th><th>House</th><th>Paid on</th><th>Amount</th><th>Term</th><th>Ends</th><th></th></tr>
+ ${P.map(p=>{const t=T.find(x=>x.id===p.tenant_id);return`<tr><td>${p.receipt_no}</td><td>${esc(nm(t))}</td><td>${esc(t.house_number)}</td><td>${fmt(p.paid_on)}</td><td>${money(p.amount)}</td><td>${p.months} mo</td><td>${fmt(p.end_date)}</td><td><button class="s" onclick="contract(${p.id})">Contract / PDF</button>${ME.role==='owner'?` <button class="s" onclick="delP(${p.id})">Delete</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=8 class="mut">No payments yet.</td></tr>'}</table></div>`}
+async function delP(id){if(!confirm('Delete this payment record?'))return;await api('DELETE','/payments/'+id);render()}
+
+function contract(x){const p=typeof x==='object'?x:P.find(y=>y.id===x),t=T.find(y=>y.id===p.tenant_id);
+ $('#contract').innerHTML=`<div class="doc"><h2 style="text-align:center">RESIDENTIAL TENANCY AGREEMENT</h2><p style="text-align:center">Contract No. ${p.receipt_no} &middot; Issued ${fmt(p.paid_on)}</p>
+ <p>This agreement is made between <b>${esc(ME.business)}</b> (the “Landlord”) and <b>${esc(nm(t))}</b>, ${esc(t.id_type)} No. <b>${esc(t.id_number)}</b> (the “Tenant”).</p>
+ <p><b>1. Premises.</b> The Landlord lets House No. <b>${esc(t.house_number)}</b> to the Tenant for residential use only.</p>
+ <p><b>2. Term.</b> ${p.months} months, from <b>${fmt(p.start_date)}</b> to <b>${fmt(p.end_date)}</b>.</p>
+ <p><b>3. Rent.</b> Monthly rent is ${money(t.monthly_rent)}. The Tenant has paid <b>${money(p.amount)}</b> on ${fmt(p.paid_on)} covering the full term. Next rent is due on <b>${fmt(p.end_date)}</b>.</p>
+ <p><b>4. Use and care.</b> The Tenant shall keep the premises clean and in good condition, shall not sublet without written consent, and shall not cause nuisance to neighbours.</p>
+ <p><b>5. Termination.</b> Either party may end this agreement by giving written notice as agreed. Failure to pay rent by the due date may result in termination.</p>
+ <p><b>6. Vacating.</b> On expiry the Tenant shall hand back the premises and keys in the condition received, fair wear and tear excepted.</p>
+ <br><table style="width:100%"><tr><td style="border:0">Landlord: ____________________<br>Date: ______________</td><td style="border:0">Tenant: ____________________<br>Date: ______________</td></tr></table></div>`;
+ document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},150)}
+
+function usr(){$('#v').innerHTML=`<div class="card"><h2>Staff accounts</h2><div class="tw"><table><tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr>
+ ${U.map(u=>`<tr><td>${esc(u.username)}</td><td>${u.role}</td><td>${u.active?'<span class="ok">active</span>':'<span class="bad">disabled</span>'}</td><td>${u.role==='staff'?`<button class="s" onclick="tog(${u.id})">${u.active?'Disable':'Enable'}</button>`:''}</td></tr>`).join('')}</table></div>
+ <h2 style="margin-top:14px">Add staff</h2><div class="row"><div><label>Username</label><input id="nu"></div><div><label>Password (min 8)</label><input id="np" type="password"></div></div><p><button class="p" onclick="addU()">Add</button></p><p id="e2" class="bad"></p></div>
+ <div class="card"><h2>Business name</h2><input id="bn" value="${esc(ME.business)}"><p><button onclick="saveB()">Save</button></p></div>`}
+async function addU(){try{await api('POST','/users',{username:$('#nu').value,password:$('#np').value});render()}catch(e){$('#e2').textContent=e.message}}
+async function tog(id){await api('POST','/users/'+id+'/toggle');render()}
+async function saveB(){await api('PUT','/business',{business:$('#bn').value});ME=null;render()}
+render();
+</script></body></html>
