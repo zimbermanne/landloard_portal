@@ -55,7 +55,8 @@
       top: 0;
       bottom: 0;
       left: 0;
-      z-index: 20;
+      z-index: 30;
+      transition: transform 0.25s ease;
     }
 
     .sidebar-brand {
@@ -168,12 +169,47 @@
       font-size: 0.75rem;
     }
 
+    /* Mobile Header Bar */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: var(--surface-white);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .menu-toggle {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
     /* Main Workspace */
-    .main-content {
+    .main-wrap {
       flex: 1;
       margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .main-content {
       padding: 2rem 2.5rem;
       max-width: 1440px;
+      width: 100%;
     }
 
     /* Top Header */
@@ -204,6 +240,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .btn-secondary {
@@ -240,6 +277,21 @@
     .btn-primary:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 20px rgba(158, 130, 76, 0.28);
+    }
+
+    /* Tab View Switching */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* KPI Summary Grid */
@@ -333,6 +385,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 1rem;
     }
 
@@ -343,15 +396,29 @@
       color: var(--text-dark);
     }
 
+    .filter-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
     .filter-pill {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--gold-primary);
-      background: var(--gold-soft);
+      color: var(--text-muted);
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
-      border: none;
       cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      color: var(--gold-primary);
+      background: var(--gold-soft);
+      border-color: var(--gold-primary);
     }
 
     /* Tenant Status Table */
@@ -499,6 +566,270 @@
       line-height: 1.45;
     }
 
+    /* Apartments & Units Grid */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .search-box {
+      padding: 0.62rem 0.95rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--surface-white);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      min-width: 240px;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .unit-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unit-card-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .unit-card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .unit-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit-specs {
+      display: flex;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 0.55rem;
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Slide-Over Payment Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 31, 24, 0.38);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .payment-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-white);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -16px 0 48px rgba(35, 31, 24, 0.12);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
+    }
+
+    .payment-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.5rem 1.75rem;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .drawer-kicker {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .drawer-close {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .field-control:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(158, 130, 76, 0.14);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .method-option {
+      cursor: pointer;
+    }
+
+    .method-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .method-option span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .method-option input:checked + span {
+      color: var(--gold-primary);
+      background: var(--gold-soft);
+      border-color: var(--gold-primary);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #231F18;
+      color: #FAF7F2;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      border-left: 4px solid #9E824C;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(35, 31, 24, 0.22);
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      z-index: 60;
+    }
+
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1200px) {
       .kpi-grid {
@@ -511,13 +842,25 @@
 
     @media (max-width: 820px) {
       .sidebar {
-        display: none;
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+        box-shadow: 12px 0 36px rgba(35, 31, 24, 0.16);
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .main-wrap {
+        margin-left: 0;
       }
       .main-content {
-        margin-left: 0;
         padding: 1.5rem;
       }
       .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-row {
         grid-template-columns: 1fr;
       }
     }
@@ -525,7 +868,7 @@
 </head>
 <body>
   <!-- Sidebar -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebarNav">
     <div class="sidebar-brand">
       <div class="brand-emblem" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
@@ -551,13 +894,13 @@
       <li>
         <a href="#units" class="nav-link">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Apartments & Units
+          Apartments &amp; Units
         </a>
       </li>
       <li>
         <a href="#tenants" class="nav-link">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Tenants & Leases
+          Tenants &amp; Leases
         </a>
       </li>
       <li>
@@ -583,210 +926,808 @@
     </div>
   </aside>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <header class="topbar">
+  <!-- Main Wrapper -->
+  <div class="main-wrap">
+    <!-- Mobile Top Bar -->
+    <div class="mobile-bar">
+      <span class="brand-name">SILAYO'RESIDENCE.</span>
+      <button type="button" class="menu-toggle" id="mobileMenuBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Menu
+      </button>
+    </div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Property Overview</h1>
+          <p class="page-subtitle">December 2026 &bull; Occupancy, rent roll, and active maintenance</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-secondary" id="exportBtn">Export Statement</button>
+          <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           TAB 1: OVERVIEW
+           ========================================================= -->
+      <div id="view-overview" class="view-section is-active">
+        <section class="kpi-grid" aria-label="Key Performance Metrics">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Occupancy Rate</div>
+              <div class="kpi-value">22 / 24</div>
+              <div class="kpi-trend">2 units ready for lease</div>
+            </div>
+            <div class="ring-wrap" aria-hidden="true">
+              <svg width="54" height="54" viewBox="0 0 54 54">
+                <circle cx="27" cy="27" r="22" fill="none" stroke="#E8E1D5" stroke-width="5"/>
+                <circle cx="27" cy="27" r="22" fill="none" stroke="#9E824C" stroke-width="5"
+                  stroke-dasharray="138.2" stroke-dashoffset="11.5" stroke-linecap="round"
+                  transform="rotate(-90 27 27)"/>
+              </svg>
+              <span class="ring-text">92%</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Collected (Dec)</div>
+              <div class="kpi-value">TZS 14.8M</div>
+              <div class="kpi-trend">+8.4% vs last month</div>
+            </div>
+            <svg width="64" height="36" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+              <path d="M2 28L16 22L28 25L44 12L62 6" stroke="#9E824C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="62" cy="6" r="3.5" fill="#9E824C"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Outstanding Rent</div>
+              <div class="kpi-value">TZS 1.65M</div>
+              <div class="kpi-trend warn">3 invoices awaiting settlement</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Active Requests</div>
+              <div class="kpi-value">3 Open</div>
+              <div class="kpi-trend neutral">1 scheduled today</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Tenant &amp; Rent Status</h2>
+              <div class="filter-group" id="overviewStatusFilters">
+                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="paid">Paid</button>
+                <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                <button type="button" class="filter-pill" data-filter="overdue">Overdue</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="overviewTable">
+                <thead>
+                  <tr>
+                    <th>Unit &amp; Wing</th>
+                    <th>Tenant</th>
+                    <th>Monthly Rent</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="paid">
+                    <td>
+                      <div class="unit-cell">
+                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=120&q=80" alt="Suite A-101" />
+                        <div>
+                          <span class="unit-name">Suite A-101</span>
+                          <span class="unit-sub">2 Bedroom &bull; Garden View</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="unit-name">Neema Mushi</span>
+                      <span class="unit-sub">+255 754 210 889</span>
+                    </td>
+                    <td><strong>TZS 750,000</strong></td>
+                    <td>05 Dec 2026</td>
+                    <td><span class="status-badge status-paid">Paid</span></td>
+                  </tr>
+
+                  <tr data-status="pending">
+                    <td>
+                      <div class="unit-cell">
+                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=120&q=80" alt="Suite A-104" />
+                        <div>
+                          <span class="unit-name">Suite A-104</span>
+                          <span class="unit-sub">1 Bedroom &bull; Courtyard</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="unit-name">Kelvin Swai</span>
+                      <span class="unit-sub">+255 713 409 112</span>
+                    </td>
+                    <td><strong>TZS 550,000</strong></td>
+                    <td>15 Dec 2026</td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                  </tr>
+
+                  <tr data-status="paid">
+                    <td>
+                      <div class="unit-cell">
+                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=120&q=80" alt="Penthouse B-301" />
+                        <div>
+                          <span class="unit-name">Penthouse B-301</span>
+                          <span class="unit-sub">3 Bedroom &bull; Kilimanjaro View</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="unit-name">Dr. Emmanuel Lyimo</span>
+                      <span class="unit-sub">+255 768 992 340</span>
+                    </td>
+                    <td><strong>TZS 1,200,000</strong></td>
+                    <td>01 Dec 2026</td>
+                    <td><span class="status-badge status-paid">Paid</span></td>
+                  </tr>
+
+                  <tr data-status="overdue">
+                    <td>
+                      <div class="unit-cell">
+                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=120&q=80" alt="Suite B-202" />
+                        <div>
+                          <span class="unit-name">Suite B-202</span>
+                          <span class="unit-sub">2 Bedroom &bull; East Wing</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="unit-name">Grace Shirima</span>
+                      <span class="unit-sub">+255 784 615 023</span>
+                    </td>
+                    <td><strong>TZS 750,000</strong></td>
+                    <td>05 Dec 2026</td>
+                    <td><span class="status-badge status-overdue">Overdue</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Maintenance Queue</h2>
+              <span class="unit-sub">3 Active</span>
+            </div>
+
+            <div class="ticket-list">
+              <div class="ticket-item">
+                <div class="ticket-top">
+                  <span class="ticket-unit">Suite A-104</span>
+                  <span class="ticket-date">Today, 08:15</span>
+                </div>
+                <div class="ticket-title">Kitchen Sink Mixer Drip</div>
+                <p class="ticket-desc">Tenant reported slow valve leak under main sink; plumber assigned for 11:00 AM.</p>
+              </div>
+
+              <div class="ticket-item">
+                <div class="ticket-top">
+                  <span class="ticket-unit">Block B Corridor</span>
+                  <span class="ticket-date">Yesterday</span>
+                </div>
+                <div class="ticket-title">Stairwell Warm LED Replacement</div>
+                <p class="ticket-desc">Second-floor landing fixture flickering after evening timer switch-on.</p>
+              </div>
+
+              <div class="ticket-item">
+                <div class="ticket-top">
+                  <span class="ticket-unit">Suite B-202</span>
+                  <span class="ticket-date">11 Dec 2026</span>
+                </div>
+                <div class="ticket-title">Master Bedroom AC Servicing</div>
+                <p class="ticket-desc">Routine filter cleaning and refrigerant pressure check scheduled.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           TAB 2: APARTMENTS & UNITS
+           ========================================================= -->
+      <div id="view-units" class="view-section">
+        <div class="toolbar-row">
+          <input type="search" class="search-box" id="unitSearchInput" placeholder="Search unit code, tenant, or wing..." />
+          <div class="filter-group" id="unitStatusFilters">
+            <button type="button" class="filter-pill active" data-unit-filter="all">All Units</button>
+            <button type="button" class="filter-pill" data-unit-filter="occupied">Occupied</button>
+            <button type="button" class="filter-pill" data-unit-filter="vacant">Vacant</button>
+          </div>
+        </div>
+
+        <div class="units-grid" id="unitsGrid">
+          <article class="unit-card" data-occupancy="occupied">
+            <img class="unit-card-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Suite A-101" />
+            <div class="unit-card-body">
+              <div class="unit-card-top">
+                <strong class="unit-name">Suite A-101</strong>
+                <span class="status-badge status-paid">Occupied</span>
+              </div>
+              <p class="unit-sub">Tenant: Neema Mushi &bull; Garden View</p>
+              <strong>TZS 750,000 / mo</strong>
+              <div class="unit-specs">
+                <span>2 Beds</span>
+                <span>2 Baths</span>
+                <span>115 sqm</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="unit-card" data-occupancy="vacant">
+            <img class="unit-card-img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" alt="Suite A-102" />
+            <div class="unit-card-body">
+              <div class="unit-card-top">
+                <strong class="unit-name">Suite A-102</strong>
+                <span class="status-badge status-pending">Vacant</span>
+              </div>
+              <p class="unit-sub">Ready for move-in &bull; Ground Floor</p>
+              <strong>TZS 650,000 / mo</strong>
+              <div class="unit-specs">
+                <span>2 Beds</span>
+                <span>1 Bath</span>
+                <span>98 sqm</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="unit-card" data-occupancy="occupied">
+            <img class="unit-card-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80" alt="Penthouse B-301" />
+            <div class="unit-card-body">
+              <div class="unit-card-top">
+                <strong class="unit-name">Penthouse B-301</strong>
+                <span class="status-badge status-paid">Occupied</span>
+              </div>
+              <p class="unit-sub">Tenant: Dr. Emmanuel Lyimo &bull; Kilimanjaro View</p>
+              <strong>TZS 1,200,000 / mo</strong>
+              <div class="unit-specs">
+                <span>3 Beds</span>
+                <span>3 Baths</span>
+                <span>185 sqm</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="unit-card" data-occupancy="vacant">
+            <img class="unit-card-img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" alt="Suite B-204" />
+            <div class="unit-card-body">
+              <div class="unit-card-top">
+                <strong class="unit-name">Suite B-204</strong>
+                <span class="status-badge status-pending">Vacant</span>
+              </div>
+              <p class="unit-sub">Freshly painted &bull; East Wing</p>
+              <strong>TZS 550,000 / mo</strong>
+              <div class="unit-specs">
+                <span>1 Bed</span>
+                <span>1 Bath</span>
+                <span>74 sqm</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 3: TENANTS & LEASES
+           ========================================================= -->
+      <div id="view-tenants" class="view-section">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Active Tenant Directory &amp; Lease Terms</h2>
+            <input type="search" class="search-box" id="tenantSearchInput" placeholder="Filter by tenant or suite..." />
+          </div>
+          <div class="table-responsive">
+            <table id="tenantsTable">
+              <thead>
+                <tr>
+                  <th>Tenant Name</th>
+                  <th>Assigned Unit</th>
+                  <th>Phone &amp; Email</th>
+                  <th>Lease Period</th>
+                  <th>Security Deposit</th>
+                  <th>Lease Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Neema Mushi</strong></td>
+                  <td>Suite A-101</td>
+                  <td>+255 754 210 889<br><span class="unit-sub">neema.mushi@example.co.tz</span></td>
+                  <td>01 Jan 2026 – 31 Dec 2026</td>
+                  <td>TZS 1,500,000</td>
+                  <td><span class="status-badge status-paid">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Kelvin Swai</strong></td>
+                  <td>Suite A-104</td>
+                  <td>+255 713 409 112<br><span class="unit-sub">k.swai@example.co.tz</span></td>
+                  <td>15 Mar 2026 – 14 Mar 2027</td>
+                  <td>TZS 1,100,000</td>
+                  <td><span class="status-badge status-paid">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Dr. Emmanuel Lyimo</strong></td>
+                  <td>Penthouse B-301</td>
+                  <td>+255 768 992 340<br><span class="unit-sub">elyimo@example.co.tz</span></td>
+                  <td>01 Feb 2026 – 31 Jan 2027</td>
+                  <td>TZS 2,400,000</td>
+                  <td><span class="status-badge status-paid">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Grace Shirima</strong></td>
+                  <td>Suite B-202</td>
+                  <td>+255 784 615 023<br><span class="unit-sub">g.shirima@example.co.tz</span></td>
+                  <td>01 Jan 2026 – 31 Dec 2026</td>
+                  <td>TZS 1,500,000</td>
+                  <td><span class="status-badge status-pending">Expiring Soon</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 4: RENT COLLECTIONS LEDGER
+           ========================================================= -->
+      <div id="view-payments" class="view-section">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Rent Collections &amp; Receipts Ledger</h2>
+            <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
+          </div>
+          <div class="table-responsive">
+            <table id="ledgerTable">
+              <thead>
+                <tr>
+                  <th>Receipt / Invoice ID</th>
+                  <th>Date</th>
+                  <th>Unit &amp; Tenant</th>
+                  <th>Method &amp; Ref</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#RCP-2026-118</strong></td>
+                  <td>04 Dec 2026</td>
+                  <td>Suite A-101 &bull; Neema Mushi</td>
+                  <td>M-Pesa (BKL89X21MP)</td>
+                  <td><strong>TZS 750,000</strong></td>
+                  <td><span class="status-badge status-paid">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#RCP-2026-117</strong></td>
+                  <td>01 Dec 2026</td>
+                  <td>Penthouse B-301 &bull; Dr. Emmanuel Lyimo</td>
+                  <td>CRDB Bank Transfer</td>
+                  <td><strong>TZS 1,200,000</strong></td>
+                  <td><span class="status-badge status-paid">Verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#INV-2026-119</strong></td>
+                  <td>Due 15 Dec 2026</td>
+                  <td>Suite A-104 &bull; Kelvin Swai</td>
+                  <td>Awaiting Payment</td>
+                  <td><strong>TZS 550,000</strong></td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#INV-2026-115</strong></td>
+                  <td>Due 05 Dec 2026</td>
+                  <td>Suite B-202 &bull; Grace Shirima</td>
+                  <td>Awaiting Payment</td>
+                  <td><strong>TZS 750,000</strong></td>
+                  <td><span class="status-badge status-overdue">Overdue</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAB 5: MAINTENANCE & WORK ORDERS
+           ========================================================= -->
+      <div id="view-maintenance" class="view-section">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Maintenance &amp; Work Orders</h2>
+            <span class="unit-sub">Showing all active &amp; recent tickets</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Location / Unit</th>
+                  <th>Issue Summary</th>
+                  <th>Assigned Technician</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#MNT-042</strong></td>
+                  <td>Suite A-104</td>
+                  <td>Kitchen Sink Mixer Drip<br><span class="unit-sub">Reported Today, 08:15 AM</span></td>
+                  <td>Juma Mrema (Plumbing)</td>
+                  <td><span class="status-badge status-overdue">High</span></td>
+                  <td><span class="status-badge status-pending">In Progress</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#MNT-041</strong></td>
+                  <td>Block B Corridor</td>
+                  <td>Stairwell Warm LED Replacement<br><span class="unit-sub">Second-floor landing fixture</span></td>
+                  <td>Hassan Ally (Electrical)</td>
+                  <td><span class="status-badge status-pending">Normal</span></td>
+                  <td><span class="status-badge status-pending">Scheduled</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#MNT-040</strong></td>
+                  <td>Suite B-202</td>
+                  <td>Master Bedroom AC Servicing<br><span class="unit-sub">Filter cleaning &amp; gas check</span></td>
+                  <td>Kilimanjaro CoolTech</td>
+                  <td><span class="status-badge status-pending">Normal</span></td>
+                  <td><span class="status-badge status-paid">Completed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER DRAWER: RECORD RENT PAYMENT
+       ========================================================= -->
+  <div class="drawer-backdrop" id="paymentBackdrop" aria-hidden="true"></div>
+
+  <aside
+    class="payment-drawer"
+    id="paymentDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
       <div>
-        <h1 class="page-title">Property Overview</h1>
-        <p class="page-subtitle">December 2026 &bull; Occupancy, rent roll, and active maintenance</p>
+        <span class="drawer-kicker">Rent Collections</span>
+        <h2 class="drawer-title" id="drawerTitle">Record Rent Payment</h2>
       </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn-secondary">Export Statement</button>
-        <button type="button" class="btn-primary">+ Record Payment</button>
-      </div>
-    </header>
-
-    <!-- KPI Cards -->
-    <section class="kpi-grid" aria-label="Key Performance Metrics">
-      <!-- Card 1: Occupancy -->
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Occupancy Rate</div>
-          <div class="kpi-value">22 / 24</div>
-          <div class="kpi-trend">2 units ready for lease</div>
-        </div>
-        <div class="ring-wrap" aria-hidden="true">
-          <svg width="54" height="54" viewBox="0 0 54 54">
-            <circle cx="27" cy="27" r="22" fill="none" stroke="#E8E1D5" stroke-width="5"/>
-            <circle cx="27" cy="27" r="22" fill="none" stroke="#9E824C" stroke-width="5"
-              stroke-dasharray="138.2" stroke-dashoffset="11.5" stroke-linecap="round"
-              transform="rotate(-90 27 27)"/>
-          </svg>
-          <span class="ring-text">92%</span>
-        </div>
-      </div>
-
-      <!-- Card 2: Monthly Rent Collected -->
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Collected (Dec)</div>
-          <div class="kpi-value">TZS 14.8M</div>
-          <div class="kpi-trend">+8.4% vs last month</div>
-        </div>
-        <!-- Mini Gold Sparkline -->
-        <svg width="64" height="36" viewBox="0 0 64 36" fill="none" aria-hidden="true">
-          <path d="M2 28L16 22L28 25L44 12L62 6" stroke="#9E824C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="62" cy="6" r="3.5" fill="#9E824C"/>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
+      </button>
+    </div>
+
+    <form class="drawer-body" id="recordPaymentForm">
+      <div class="form-field">
+        <label class="field-label" for="unitSelect">Unit &amp; Tenant</label>
+        <select id="unitSelect" class="field-control" required>
+          <option value="" disabled selected>Select an occupied unit...</option>
+          <option value="Suite A-101" data-tenant="Neema Mushi" data-rent="750000">Suite A-101 — Neema Mushi</option>
+          <option value="Suite A-104" data-tenant="Kelvin Swai" data-rent="550000">Suite A-104 — Kelvin Swai (Pending)</option>
+          <option value="Penthouse B-301" data-tenant="Dr. Emmanuel Lyimo" data-rent="1200000">Penthouse B-301 — Dr. Emmanuel Lyimo</option>
+          <option value="Suite B-202" data-tenant="Grace Shirima" data-rent="750000">Suite B-202 — Grace Shirima (Overdue)</option>
+        </select>
       </div>
 
-      <!-- Card 3: Pending / Overdue Balance -->
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Outstanding Rent</div>
-          <div class="kpi-value">TZS 1.65M</div>
-          <div class="kpi-trend warn">3 invoices awaiting settlement</div>
-        </div>
-      </div>
-
-      <!-- Card 4: Open Maintenance -->
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">Active Requests</div>
-          <div class="kpi-value">3 Open</div>
-          <div class="kpi-trend neutral">1 scheduled today</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Data Grid -->
-    <section class="content-grid">
-      <!-- Tenant & Lease Table -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <h2 class="panel-title">Tenant &amp; Rent Status</h2>
-          <button type="button" class="filter-pill">All Units (24)</button>
+      <div class="field-row">
+        <div class="form-field">
+          <label class="field-label" for="amountInput">Amount Paid (TZS)</label>
+          <input type="number" id="amountInput" class="field-control" placeholder="e.g. 550000" min="1000" step="500" required />
         </div>
 
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Unit &amp; Wing</th>
-                <th>Tenant</th>
-                <th>Monthly Rent</th>
-                <th>Due Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="unit-cell">
-                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=120&q=80" alt="Suite A-101" />
-                    <div>
-                      <span class="unit-name">Suite A-101</span>
-                      <span class="unit-sub">2 Bedroom &bull; Garden View</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span class="unit-name">Neema Mushi</span>
-                  <span class="unit-sub">+255 754 210 889</span>
-                </td>
-                <td><strong>TZS 750,000</strong></td>
-                <td>05 Dec 2026</td>
-                <td><span class="status-badge status-paid">Paid</span></td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="unit-cell">
-                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=120&q=80" alt="Suite A-104" />
-                    <div>
-                      <span class="unit-name">Suite A-104</span>
-                      <span class="unit-sub">1 Bedroom &bull; Courtyard</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span class="unit-name">Kelvin Swai</span>
-                  <span class="unit-sub">+255 713 409 112</span>
-                </td>
-                <td><strong>TZS 550,000</strong></td>
-                <td>15 Dec 2026</td>
-                <td><span class="status-badge status-pending">Pending</span></td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="unit-cell">
-                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=120&q=80" alt="Penthouse B-301" />
-                    <div>
-                      <span class="unit-name">Penthouse B-301</span>
-                      <span class="unit-sub">3 Bedroom &bull; Kilimanjaro View</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span class="unit-name">Dr. Emmanuel Lyimo</span>
-                  <span class="unit-sub">+255 768 992 340</span>
-                </td>
-                <td><strong>TZS 1,200,000</strong></td>
-                <td>01 Dec 2026</td>
-                <td><span class="status-badge status-paid">Paid</span></td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="unit-cell">
-                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=120&q=80" alt="Suite B-202" />
-                    <div>
-                      <span class="unit-name">Suite B-202</span>
-                      <span class="unit-sub">2 Bedroom &bull; East Wing</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span class="unit-name">Grace Shirima</span>
-                  <span class="unit-sub">+255 784 615 023</span>
-                </td>
-                <td><strong>TZS 750,000</strong></td>
-                <td>05 Dec 2026</td>
-                <td><span class="status-badge status-overdue">Overdue</span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="form-field">
+          <label class="field-label" for="paymentDate">Payment Date</label>
+          <input type="date" id="paymentDate" class="field-control" required />
         </div>
       </div>
 
-      <!-- Maintenance Queue -->
-      <aside class="panel-card">
-        <div class="panel-header">
-          <h2 class="panel-title">Maintenance Queue</h2>
-          <span class="unit-sub">3 Active</span>
+      <div class="form-field">
+        <label class="field-label" for="billingMonth">Billing Period</label>
+        <select id="billingMonth" class="field-control" required>
+          <option value="December 2026" selected>December 2026</option>
+          <option value="January 2027">January 2027</option>
+          <option value="Q1 2027 (3 Months)">Q1 2027 (3 Months Advance)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <span class="field-label">Payment Method</span>
+        <div class="method-grid">
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="M-Pesa" checked />
+            <span>M-Pesa</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="Tigo Pesa" />
+            <span>Tigo Pesa</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="Bank Transfer" />
+            <span>Bank Transfer</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="Cash" />
+            <span>Cash</span>
+          </label>
         </div>
+      </div>
 
-        <div class="ticket-list">
-          <div class="ticket-item">
-            <div class="ticket-top">
-              <span class="ticket-unit">Suite A-104</span>
-              <span class="ticket-date">Today, 08:15</span>
-            </div>
-            <div class="ticket-title">Kitchen Sink Mixer Drip</div>
-            <p class="ticket-desc">Tenant reported slow valve leak under main sink; plumber assigned for 11:00 AM.</p>
-          </div>
+      <div class="form-field">
+        <label class="field-label" for="referenceInput">Transaction / Receipt ID</label>
+        <input type="text" id="referenceInput" class="field-control" placeholder="e.g. BKL89X21MP or Receipt #120" />
+      </div>
 
-          <div class="ticket-item">
-            <div class="ticket-top">
-              <span class="ticket-unit">Block B Corridor</span>
-              <span class="ticket-date">Yesterday</span>
-            </div>
-            <div class="ticket-title">Stairwell Warm LED Replacement</div>
-            <p class="ticket-desc">Second-floor landing fixture flickering after evening timer switch-on.</p>
-          </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn-secondary" id="cancelDrawerBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save &amp; Issue Receipt</button>
+      </div>
+    </form>
+  </aside>
 
-          <div class="ticket-item">
-            <div class="ticket-top">
-              <span class="ticket-unit">Suite B-202</span>
-              <span class="ticket-date">11 Dec 2026</span>
-            </div>
-            <div class="ticket-title">Master Bedroom AC Servicing</div>
-            <p class="ticket-desc">Routine filter cleaning and refrigerant pressure check scheduled.</p>
-          </div>
-        </div>
-      </aside>
-    </section>
-  </main>
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toast = document.getElementById('toastBanner');
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3800);
+      }
+
+      /* -------------------------------------------------------
+         1. SIDEBAR TAB ROUTING & MOBILE DRAWER
+         ------------------------------------------------------- */
+      const viewMeta = {
+        overview: {
+          title: 'Property Overview',
+          subtitle: 'December 2026 • Occupancy, rent roll, and active maintenance'
+        },
+        units: {
+          title: 'Apartments & Units',
+          subtitle: '24 total residential units across Wing A and Wing B'
+        },
+        tenants: {
+          title: 'Tenants & Leases',
+          subtitle: 'Active lease agreements, contact directory, and security deposits'
+        },
+        payments: {
+          title: 'Rent Collections',
+          subtitle: 'Verified mobile money, bank transfer receipts, and open invoices'
+        },
+        maintenance: {
+          title: 'Maintenance & Work Orders',
+          subtitle: 'Track technician assignments, repairs, and preventive servicing'
+        }
+      };
+
+      const sidebarNav = document.getElementById('sidebarNav');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.querySelectorAll('.nav-list .nav-link');
+      const sections = document.querySelectorAll('.view-section');
+      const pageTitle = document.querySelector('.page-title');
+      const pageSubtitle = document.querySelector('.page-subtitle');
+
+      function activateTab(tabKey) {
+        const key = viewMeta[tabKey] ? tabKey : 'overview';
+
+        navLinks.forEach((link) => {
+          const hrefKey = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', hrefKey === key);
+        });
+
+        sections.forEach((sec) => {
+          sec.classList.toggle('is-active', sec.id === `view-${key}`);
+        });
+
+        if (pageTitle) pageTitle.textContent = viewMeta[key].title;
+        if (pageSubtitle) pageSubtitle.textContent = viewMeta[key].subtitle;
+        sidebarNav.classList.remove('mobile-open');
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tabKey = link.getAttribute('href').replace('#', '');
+          history.pushState(null, '', `#${tabKey}`);
+          activateTab(tabKey);
+        });
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebarNav.classList.toggle('mobile-open');
+      });
+
+      window.addEventListener('hashchange', () => {
+        activateTab(window.location.hash.replace('#', ''));
+      });
+
+      activateTab(window.location.hash.replace('#', '') || 'overview');
+
+      /* -------------------------------------------------------
+         2. OVERVIEW & UNITS FILTERING
+         ------------------------------------------------------- */
+      document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+
+          document.querySelectorAll('#overviewTable tbody tr').forEach((row) => {
+            const status = row.getAttribute('data-status');
+            row.style.display = (filter === 'all' || status === filter) ? '' : 'none';
+          });
+        });
+      });
+
+      const unitSearchInput = document.getElementById('unitSearchInput');
+      const unitCards = document.querySelectorAll('#unitsGrid .unit-card');
+      let currentUnitFilter = 'all';
+
+      function filterUnits() {
+        const query = (unitSearchInput.value || '').toLowerCase().trim();
+        unitCards.forEach((card) => {
+          const matchesOccupancy = currentUnitFilter === 'all' || card.getAttribute('data-occupancy') === currentUnitFilter;
+          const matchesText = card.textContent.toLowerCase().includes(query);
+          card.style.display = (matchesOccupancy && matchesText) ? '' : 'none';
+        });
+      }
+
+      if (unitSearchInput) {
+        unitSearchInput.addEventListener('input', filterUnits);
+      }
+
+      document.querySelectorAll('#unitStatusFilters .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#unitStatusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentUnitFilter = btn.getAttribute('data-unit-filter');
+          filterUnits();
+        });
+      });
+
+      const tenantSearchInput = document.getElementById('tenantSearchInput');
+      if (tenantSearchInput) {
+        tenantSearchInput.addEventListener('input', () => {
+          const query = tenantSearchInput.value.toLowerCase().trim();
+          document.querySelectorAll('#tenantsTable tbody tr').forEach((row) => {
+            row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+          });
+        });
+      }
+
+      /* -------------------------------------------------------
+         3. RECORD PAYMENT DRAWER
+         ------------------------------------------------------- */
+      const drawer = document.getElementById('paymentDrawer');
+      const backdrop = document.getElementById('paymentBackdrop');
+      const closeBtn = document.getElementById('closeDrawerBtn');
+      const cancelBtn = document.getElementById('cancelDrawerBtn');
+      const form = document.getElementById('recordPaymentForm');
+      const unitSelect = document.getElementById('unitSelect');
+      const amountInput = document.getElementById('amountInput');
+      const paymentDate = document.getElementById('paymentDate');
+      const referenceInput = document.getElementById('referenceInput');
+
+      paymentDate.value = new Date().toISOString().split('T')[0];
+
+      function openDrawer() {
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.setAttribute('aria-hidden', 'false');
+        unitSelect.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-open-payment]').forEach((btn) => {
+        btn.addEventListener('click', openDrawer);
+      });
+      closeBtn.addEventListener('click', closeDrawer);
+      cancelBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+          closeDrawer();
+        }
+      });
+
+      unitSelect.addEventListener('change', () => {
+        const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+        const expectedRent = selectedOption.getAttribute('data-rent');
+        if (expectedRent) amountInput.value = expectedRent;
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+        const unitName = unitSelect.value;
+        const tenantName = selectedOption.getAttribute('data-tenant');
+        const formattedAmount = Number(amountInput.value).toLocaleString();
+        const method = form.querySelector('input[name="paymentMethod"]:checked').value;
+        const refText = referenceInput.value.trim() ? ` (${referenceInput.value.trim()})` : '';
+
+        // Update Overview table status
+        document.querySelectorAll('#overviewTable tbody tr').forEach((row) => {
+          const unitCell = row.querySelector('.unit-name');
+          if (unitCell && unitCell.textContent.trim() === unitName) {
+            row.setAttribute('data-status', 'paid');
+            const badge = row.querySelector('.status-badge');
+            if (badge) {
+              badge.className = 'status-badge status-paid';
+              badge.textContent = 'Paid';
+            }
+          }
+        });
+
+        // Prepend new verified receipt row into Rent Collections ledger
+        const ledgerBody = document.querySelector('#ledgerTable tbody');
+        if (ledgerBody) {
+          const newRow = document.createElement('tr');
+          const randomReceipt = Math.floor(120 + Math.random() * 80);
+          newRow.innerHTML = `
+            <td><strong>#RCP-2026-${randomReceipt}</strong></td>
+            <td>${paymentDate.value}</td>
+            <td>${unitName} &bull; ${tenantName}</td>
+            <td>${method}${refText}</td>
+            <td><strong>TZS ${formattedAmount}</strong></td>
+            <td><span class="status-badge status-paid">Verified</span></td>
+          `;
+          ledgerBody.prepend(newRow);
+        }
+
+        closeDrawer();
+        form.reset();
+        paymentDate.value = new Date().toISOString().split('T')[0];
+        showToast(`Recorded TZS ${formattedAmount} (${method}) for ${tenantName} — ${unitName}`);
+      });
+
+      // Export Statement button feedback
+      const exportBtn = document.getElementById('exportBtn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          window.print();
+        });
+      }
+    });
+  </script>
 </body>
 </html>
