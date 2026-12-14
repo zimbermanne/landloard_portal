@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Silayo'Residence — Rental Manager Login</title>
+  <title>Silayo'Residence — Property Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #FAF7F2;
       --surface-white: #FFFFFF;
+      --surface-tint: #FCFBF9;
       --gold-primary: #9E824C;
       --gold-hover: #876E3E;
-      --gold-light: rgba(158, 130, 76, 0.14);
+      --gold-soft: rgba(158, 130, 76, 0.12);
       --text-dark: #231F18;
       --text-muted: #766E61;
       --border-subtle: #E8E1D5;
-      --shadow-warm: 0 24px 48px rgba(35, 31, 24, 0.06);
+      --shadow-card: 0 12px 32px rgba(35, 31, 24, 0.04);
+
+      /* Semantic Status Colors (Warm & Muted) */
+      --green-bg: #EAF3EC;
+      --green-text: #2D6A4F;
+      --amber-bg: #FDF3E1;
+      --amber-text: #A66E14;
+      --red-bg: #FBEAEA;
+      --red-text: #A63A3A;
     }
 
     * {
@@ -34,384 +43,750 @@
       display: flex;
     }
 
-    /* Split Screen Layout */
-    .split-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-      min-height: 100vh;
-    }
-
-    /* Left Panel: Login Form */
-    .login-section {
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 260px;
+      background-color: var(--surface-white);
+      border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      padding: 1.75rem 1.25rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+    }
+
+    .sidebar-brand {
+      display: flex;
       align-items: center;
-      padding: 2.5rem;
-      background: radial-gradient(circle at top left, #FFFDF9 0%, var(--bg-cream) 100%);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface-white);
-      padding: 3rem 2.5rem;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-warm);
-    }
-
-    /* Brand Header & SVG Crest */
-    .brand-header {
-      text-align: center;
-      margin-bottom: 2.25rem;
+      gap: 0.85rem;
+      padding: 0 0.5rem 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
     }
 
     .brand-emblem {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-cream);
-      border: 1px solid var(--gold-light);
-      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
     }
 
     .brand-kicker {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold-primary);
-      margin-bottom: 0.35rem;
     }
 
-    .brand-title {
+    .brand-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-dark);
     }
 
-    .brand-subtitle {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
     }
 
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 0.45rem;
-    }
-
-    .input-wrapper {
-      position: relative;
+    .nav-link {
       display: flex;
       align-items: center;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--text-muted);
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 0.8rem 2.75rem 0.8rem 2.65rem;
-      font-family: inherit;
-      font-size: 0.925rem;
-      color: var(--text-dark);
-      background-color: #FCFBF9;
-      border: 1px solid var(--border-subtle);
+      gap: 0.75rem;
+      padding: 0.72rem 0.95rem;
       border-radius: 10px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .form-input::placeholder {
-      color: #ABA293;
-    }
-
-    .form-input:focus {
-      outline: none;
-      background-color: var(--surface-white);
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px var(--gold-light);
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    .nav-link.active {
+      background-color: var(--gold-soft);
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
-      transition: color 0.2s ease;
+      gap: 0.75rem;
     }
 
-    .toggle-password:hover {
-      color: var(--gold-primary);
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .form-meta {
+    .user-info {
+      font-size: 0.82rem;
+      line-height: 1.3;
+    }
+
+    .user-info strong {
+      display: block;
+      color: var(--text-dark);
+    }
+
+    .user-info span {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Main Workspace */
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 2rem 2.5rem;
+      max-width: 1440px;
+    }
+
+    /* Top Header */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.75rem;
-      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
 
-    .remember-label {
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.15;
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      color: var(--text-muted);
-      cursor: pointer;
+      gap: 0.75rem;
     }
 
-    .remember-label input[type="checkbox"] {
-      accent-color: var(--gold-primary);
-      width: 15px;
-      height: 15px;
-    }
-
-    .forgot-link {
-      color: var(--gold-primary);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 0.88rem;
+    .btn-secondary {
+      padding: 0.65rem 1.1rem;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
+      color: var(--text-dark);
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-tint);
+    }
+
+    .btn-primary {
+      padding: 0.65rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: #FFFFFF;
       background: linear-gradient(180deg, #A98D56 0%, var(--gold-primary) 100%);
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(158, 130, 76, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 16px rgba(158, 130, 76, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.18s ease;
     }
 
-    .btn-submit:hover {
-      background: linear-gradient(180deg, #9E824C 0%, var(--gold-hover) 100%);
+    .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(158, 130, 76, 0.32);
+      box-shadow: 0 8px 20px rgba(158, 130, 76, 0.28);
     }
 
-    .btn-submit:active {
-      transform: translateY(0);
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
     }
 
-    /* Right Panel: Architectural Showcase */
-    .visual-section {
-      position: relative;
-      background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85');
-      background-size: cover;
-      background-position: center;
+    .kpi-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-card);
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 3.5rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-trend {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--green-text);
+    }
+
+    .kpi-trend.neutral {
+      color: var(--text-muted);
+    }
+
+    .kpi-trend.warn {
+      color: var(--amber-text);
+    }
+
+    /* Circular Progress Ring */
+    .ring-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    /* Lower Two-Column Dashboard Split */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
       overflow: hidden;
     }
 
-    /* Warm editorial gradient overlay */
-    .visual-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(35, 31, 24, 0.15) 0%,
-        rgba(35, 31, 24, 0.55) 60%,
-        rgba(28, 24, 18, 0.88) 100%
-      );
+    .panel-header {
+      padding: 1.35rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
     }
 
-    .visual-content {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      color: #FAF7F2;
-    }
-
-    .visual-badge {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #F3E5C8;
-      background: rgba(158, 130, 76, 0.28);
-      border: 1px solid rgba(243, 229, 200, 0.3);
-      backdrop-filter: blur(8px);
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    .visual-heading {
+    .panel-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.35rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .filter-pill {
+      font-size: 0.78rem;
       font-weight: 600;
-      line-height: 1.18;
-      margin-bottom: 0.85rem;
+      color: var(--gold-primary);
+      background: var(--gold-soft);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
     }
 
-    .visual-text {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: rgba(250, 247, 242, 0.82);
+    /* Tenant Status Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
     }
 
-    /* Responsive Breakpoint */
-    @media (max-width: 900px) {
-      .split-wrapper {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: var(--surface-tint);
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #FDFBF7;
+    }
+
+    .unit-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .unit-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .unit-name {
+      font-weight: 600;
+      color: var(--text-dark);
+      display: block;
+    }
+
+    .unit-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-paid {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .status-pending {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .status-overdue {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    /* Maintenance List Panel */
+    .ticket-list {
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ticket-item {
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .ticket-unit {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ticket-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .ticket-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .ticket-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .content-grid {
         grid-template-columns: 1fr;
       }
-      .visual-section {
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
         display: none;
       }
-      .login-section {
+      .main-content {
+        margin-left: 0;
         padding: 1.5rem;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="split-wrapper">
-    <!-- Left Column: Login Card -->
-    <main class="login-section">
-      <div class="login-card">
-        <header class="brand-header">
-          <!-- Custom Geometric Roofline & Key SVG Logo Mark -->
-          <div class="brand-emblem" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.75"/>
-              <path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.75" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="brand-kicker">Rental Manager</span>
-          <h1 class="brand-title">SILAYO'RESIDENCE.</h1>
-          <p class="brand-subtitle">Sign in to manage properties, leases, and collections</p>
-        </header>
-
-        <form action="/login" method="POST">
-          <!-- Username / Email Field -->
-          <div class="form-group">
-            <label class="form-label" for="username">Username or Email</label>
-            <div class="input-wrapper">
-              <span class="input-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="username"
-                name="username"
-                class="form-input"
-                placeholder="Enter your username"
-                required
-                autocomplete="username"
-              />
-            </div>
-          </div>
-
-          <!-- Password Field -->
-          <div class="form-group">
-            <label class="form-label" for="password">Password</label>
-            <div class="input-wrapper">
-              <span class="input-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-              </span>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                class="form-input"
-                placeholder="Enter your password"
-                required
-                autocomplete="current-password"
-              />
-              <button type="button" class="toggle-password" id="togglePwd" aria-label="Show password">
-                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Remember & Recovery -->
-          <div class="form-meta">
-            <label class="remember-label">
-              <input type="checkbox" name="remember" />
-              <span>Keep me signed in</span>
-            </label>
-            <a href="#forgot" class="forgot-link">Forgot password?</a>
-          </div>
-
-          <button type="submit" class="btn-submit">Log in</button>
-        </form>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+          <path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.8"/>
+          <path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
       </div>
-    </main>
-
-    <!-- Right Column: Architectural Visual Showcase -->
-    <aside class="visual-section" aria-label="Property Showcase">
-      <div class="visual-content">
-        <span class="visual-badge">Property Administration Portal</span>
-        <h2 class="visual-heading">Refined oversight for modern residential living.</h2>
-        <p class="visual-text">
-          Track occupancy rates, automate monthly rent statements, and coordinate tenant maintenance requests from a single unified workspace.
-        </p>
+      <div class="brand-text-wrap">
+        <span class="brand-kicker">Rental Manager</span>
+        <span class="brand-name">SILAYO'RESIDENCE.</span>
       </div>
-    </aside>
-  </div>
+    </div>
 
-  <script>
-    // Toggle password visibility
-    const toggleBtn = document.getElementById('togglePwd');
-    const pwdInput = document.getElementById('password');
-    toggleBtn.addEventListener('click', () => {
-      const isHidden = pwdInput.type === 'password';
-      pwdInput.type = isHidden ? 'text' : 'password';
-      toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-    });
-  </script>
+    <ul class="nav-list">
+      <li>
+        <a href="#overview" class="nav-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+      </li>
+      <li>
+        <a href="#units" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Apartments & Units
+        </a>
+      </li>
+      <li>
+        <a href="#tenants" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Tenants & Leases
+        </a>
+      </li>
+      <li>
+        <a href="#payments" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Rent Collections
+        </a>
+      </li>
+      <li>
+        <a href="#maintenance" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Maintenance
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="avatar-circle">SR</div>
+      <div class="user-info">
+        <strong>Property Admin</strong>
+        <span>Silayo'Residence</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Property Overview</h1>
+        <p class="page-subtitle">December 2026 &bull; Occupancy, rent roll, and active maintenance</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-secondary">Export Statement</button>
+        <button type="button" class="btn-primary">+ Record Payment</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Metrics">
+      <!-- Card 1: Occupancy -->
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Occupancy Rate</div>
+          <div class="kpi-value">22 / 24</div>
+          <div class="kpi-trend">2 units ready for lease</div>
+        </div>
+        <div class="ring-wrap" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 54 54">
+            <circle cx="27" cy="27" r="22" fill="none" stroke="#E8E1D5" stroke-width="5"/>
+            <circle cx="27" cy="27" r="22" fill="none" stroke="#9E824C" stroke-width="5"
+              stroke-dasharray="138.2" stroke-dashoffset="11.5" stroke-linecap="round"
+              transform="rotate(-90 27 27)"/>
+          </svg>
+          <span class="ring-text">92%</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Monthly Rent Collected -->
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Collected (Dec)</div>
+          <div class="kpi-value">TZS 14.8M</div>
+          <div class="kpi-trend">+8.4% vs last month</div>
+        </div>
+        <!-- Mini Gold Sparkline -->
+        <svg width="64" height="36" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+          <path d="M2 28L16 22L28 25L44 12L62 6" stroke="#9E824C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="62" cy="6" r="3.5" fill="#9E824C"/>
+        </svg>
+      </div>
+
+      <!-- Card 3: Pending / Overdue Balance -->
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Outstanding Rent</div>
+          <div class="kpi-value">TZS 1.65M</div>
+          <div class="kpi-trend warn">3 invoices awaiting settlement</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Open Maintenance -->
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Active Requests</div>
+          <div class="kpi-value">3 Open</div>
+          <div class="kpi-trend neutral">1 scheduled today</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Data Grid -->
+    <section class="content-grid">
+      <!-- Tenant & Lease Table -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title">Tenant &amp; Rent Status</h2>
+          <button type="button" class="filter-pill">All Units (24)</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Unit &amp; Wing</th>
+                <th>Tenant</th>
+                <th>Monthly Rent</th>
+                <th>Due Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="unit-cell">
+                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=120&q=80" alt="Suite A-101" />
+                    <div>
+                      <span class="unit-name">Suite A-101</span>
+                      <span class="unit-sub">2 Bedroom &bull; Garden View</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="unit-name">Neema Mushi</span>
+                  <span class="unit-sub">+255 754 210 889</span>
+                </td>
+                <td><strong>TZS 750,000</strong></td>
+                <td>05 Dec 2026</td>
+                <td><span class="status-badge status-paid">Paid</span></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="unit-cell">
+                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=120&q=80" alt="Suite A-104" />
+                    <div>
+                      <span class="unit-name">Suite A-104</span>
+                      <span class="unit-sub">1 Bedroom &bull; Courtyard</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="unit-name">Kelvin Swai</span>
+                  <span class="unit-sub">+255 713 409 112</span>
+                </td>
+                <td><strong>TZS 550,000</strong></td>
+                <td>15 Dec 2026</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="unit-cell">
+                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=120&q=80" alt="Penthouse B-301" />
+                    <div>
+                      <span class="unit-name">Penthouse B-301</span>
+                      <span class="unit-sub">3 Bedroom &bull; Kilimanjaro View</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="unit-name">Dr. Emmanuel Lyimo</span>
+                  <span class="unit-sub">+255 768 992 340</span>
+                </td>
+                <td><strong>TZS 1,200,000</strong></td>
+                <td>01 Dec 2026</td>
+                <td><span class="status-badge status-paid">Paid</span></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="unit-cell">
+                    <img class="unit-thumb" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=120&q=80" alt="Suite B-202" />
+                    <div>
+                      <span class="unit-name">Suite B-202</span>
+                      <span class="unit-sub">2 Bedroom &bull; East Wing</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="unit-name">Grace Shirima</span>
+                  <span class="unit-sub">+255 784 615 023</span>
+                </td>
+                <td><strong>TZS 750,000</strong></td>
+                <td>05 Dec 2026</td>
+                <td><span class="status-badge status-overdue">Overdue</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Maintenance Queue -->
+      <aside class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title">Maintenance Queue</h2>
+          <span class="unit-sub">3 Active</span>
+        </div>
+
+        <div class="ticket-list">
+          <div class="ticket-item">
+            <div class="ticket-top">
+              <span class="ticket-unit">Suite A-104</span>
+              <span class="ticket-date">Today, 08:15</span>
+            </div>
+            <div class="ticket-title">Kitchen Sink Mixer Drip</div>
+            <p class="ticket-desc">Tenant reported slow valve leak under main sink; plumber assigned for 11:00 AM.</p>
+          </div>
+
+          <div class="ticket-item">
+            <div class="ticket-top">
+              <span class="ticket-unit">Block B Corridor</span>
+              <span class="ticket-date">Yesterday</span>
+            </div>
+            <div class="ticket-title">Stairwell Warm LED Replacement</div>
+            <p class="ticket-desc">Second-floor landing fixture flickering after evening timer switch-on.</p>
+          </div>
+
+          <div class="ticket-item">
+            <div class="ticket-top">
+              <span class="ticket-unit">Suite B-202</span>
+              <span class="ticket-date">11 Dec 2026</span>
+            </div>
+            <div class="ticket-title">Master Bedroom AC Servicing</div>
+            <p class="ticket-desc">Routine filter cleaning and refrigerant pressure check scheduled.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
 </body>
 </html>
