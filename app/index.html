@@ -19,8 +19,6 @@
       --text-muted: #766E61;
       --border-subtle: #E8E1D5;
       --shadow-card: 0 12px 32px rgba(35, 31, 24, 0.04);
-
-      /* Semantic Status Colors (Warm & Muted) */
       --green-bg: #EAF3EC;
       --green-text: #2D6A4F;
       --amber-bg: #FDF3E1;
@@ -29,21 +27,99 @@
       --red-text: #A63A3A;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-dark);
       min-height: 100vh;
-      display: flex;
     }
 
-    /* Sidebar Navigation */
+    button, input, select { font-family: inherit; }
+
+    /* ---------------------------------------------------------
+       AUTH SCREENS (Setup / Login)
+       --------------------------------------------------------- */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      padding: 2.25rem 2rem;
+    }
+
+    .auth-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.1rem;
+    }
+
+    .auth-kicker {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .auth-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-error {
+      display: none;
+      background: var(--red-bg);
+      color: var(--red-text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-error.show { display: block; }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.3rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .auth-switch a { color: var(--gold-primary); font-weight: 600; text-decoration: none; cursor: pointer; }
+    .auth-switch a:hover { text-decoration: underline; }
+
+    .btn-block { width: 100%; justify-content: center; display: flex; }
+
+    /* ---------------------------------------------------------
+       APP SHELL
+       --------------------------------------------------------- */
+    #app { display: none; }
+    #app.ready { display: flex; }
+
     .sidebar {
       width: 260px;
       background-color: var(--surface-white);
@@ -52,9 +128,7 @@
       flex-direction: column;
       padding: 1.75rem 1.25rem;
       position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
+      top: 0; bottom: 0; left: 0;
       z-index: 30;
       transition: transform 0.25s ease;
     }
@@ -69,1665 +143,1156 @@
     }
 
     .brand-emblem {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 10px;
       background: var(--bg-cream);
       border: 1px solid var(--gold-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
 
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-text-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .brand-kicker { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-primary); }
+    .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .brand-kicker {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-    }
-
-    .brand-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--text-dark);
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      flex: 1;
-    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
 
     .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
       padding: 0.72rem 0.95rem;
       border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.88rem; font-weight: 500;
       color: var(--text-muted);
       text-decoration: none;
       transition: all 0.18s ease;
+      background: none; border: none; width: 100%; text-align: left; cursor: pointer;
     }
 
-    .nav-link:hover {
-      background-color: var(--bg-cream);
-      color: var(--text-dark);
-    }
+    .nav-link:hover { background-color: var(--bg-cream); color: var(--text-dark); }
+    .nav-link.active { background-color: var(--gold-soft); color: var(--gold-primary); font-weight: 600; }
+    .nav-link[hidden] { display: none; }
 
-    .nav-link.active {
-      background-color: var(--gold-soft);
-      color: var(--gold-primary);
-      font-weight: 600;
-    }
+    .sidebar-footer { padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 0.75rem; }
+    .avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--gold-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .user-info { font-size: 0.82rem; line-height: 1.3; min-width: 0; }
+    .user-info strong { display: block; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-info span { color: var(--text-muted); font-size: 0.75rem; text-transform: capitalize; }
+    .logout-btn { margin-left: auto; background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0.4rem; border-radius: 8px; flex-shrink: 0; }
+    .logout-btn:hover { background: var(--bg-cream); color: var(--red-text); }
 
-    .sidebar-footer {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+    .mobile-bar { display: none; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; background: var(--surface-white); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 25; }
+    .menu-toggle { background: var(--bg-cream); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.45rem 0.65rem; color: var(--text-dark); cursor: pointer; display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; }
 
-    .avatar-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--gold-primary);
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .main-wrap { flex: 1; margin-left: 260px; display: flex; flex-direction: column; min-width: 0; }
+    .main-content { padding: 2rem 2.5rem; max-width: 1440px; width: 100%; }
 
-    .user-info {
-      font-size: 0.82rem;
-      line-height: 1.3;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+    .page-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--text-dark); line-height: 1.15; }
+    .page-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .topbar-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-    .user-info strong {
-      display: block;
-      color: var(--text-dark);
-    }
-
-    .user-info span {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-    }
-
-    /* Mobile Header Bar */
-    .mobile-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.25rem;
-      background: var(--surface-white);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 25;
-    }
-
-    .menu-toggle {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* Main Workspace */
-    .main-wrap {
-      flex: 1;
-      margin-left: 260px;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .main-content {
-      padding: 2rem 2.5rem;
-      max-width: 1440px;
-      width: 100%;
-    }
-
-    /* Top Header */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .page-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.15;
-    }
-
-    .page-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
+    .btn-secondary, .btn-primary, .btn-danger {
       padding: 0.65rem 1.1rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem; font-weight: 600;
       border-radius: 10px;
       cursor: pointer;
-      transition: background 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-tint);
-    }
-
-    .btn-primary {
-      padding: 0.65rem 1.2rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: linear-gradient(180deg, #A98D56 0%, var(--gold-primary) 100%);
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(158, 130, 76, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(158, 130, 76, 0.28);
-    }
-
-    /* Tab View Switching */
-    .view-section {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .view-section.is-active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* KPI Summary Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .kpi-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 1.35rem 1.5rem;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.45rem;
-    }
-
-    .kpi-value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 0.35rem;
-    }
-
-    .kpi-trend {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--green-text);
-    }
-
-    .kpi-trend.neutral {
-      color: var(--text-muted);
-    }
-
-    .kpi-trend.warn {
-      color: var(--amber-text);
-    }
-
-    /* Circular Progress Ring */
-    .ring-wrap {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-    }
-
-    .ring-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--gold-primary);
-    }
-
-    /* Lower Two-Column Dashboard Split */
-    .content-grid {
-      display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .panel-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .panel-header {
-      padding: 1.35rem 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .panel-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-tint);
-      border: 1px solid var(--border-subtle);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .filter-pill.active,
-    .filter-pill:hover {
-      color: var(--gold-primary);
-      background: var(--gold-soft);
-      border-color: var(--gold-primary);
-    }
-
-    /* Tenant Status Table */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    th {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      background: var(--surface-tint);
-      padding: 0.9rem 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    td {
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background-color: #FDFBF7;
-    }
-
-    .unit-cell {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .unit-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .unit-name {
-      font-weight: 600;
-      color: var(--text-dark);
-      display: block;
-    }
-
-    .unit-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .status-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status-paid {
-      background: var(--green-bg);
-      color: var(--green-text);
-    }
-
-    .status-pending {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-    }
-
-    .status-overdue {
-      background: var(--red-bg);
-      color: var(--red-text);
-    }
-
-    /* Maintenance List Panel */
-    .ticket-list {
-      padding: 1rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .ticket-item {
-      padding: 1rem;
-      border-radius: 12px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .ticket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.4rem;
-    }
-
-    .ticket-unit {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--gold-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .ticket-date {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .ticket-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 0.25rem;
-    }
-
-    .ticket-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Apartments & Units Grid */
-    .toolbar-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .search-box {
-      padding: 0.62rem 0.95rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      background: var(--surface-white);
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: var(--text-dark);
-      min-width: 240px;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--gold-primary);
-    }
-
-    .units-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .unit-card {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .unit-card-img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .unit-card-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      flex: 1;
-    }
-
-    .unit-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .unit-specs {
-      display: flex;
-      gap: 0.85rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding-top: 0.55rem;
-      margin-top: auto;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Slide-Over Payment Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(35, 31, 24, 0.38);
-      backdrop-filter: blur(3px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      z-index: 40;
-    }
-
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .payment-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface-white);
-      border-left: 1px solid var(--border-subtle);
-      box-shadow: -16px 0 48px rgba(35, 31, 24, 0.12);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 50;
-    }
-
-    .payment-drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 1.5rem 1.75rem;
-      background: var(--bg-cream);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .drawer-kicker {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      margin-bottom: 0.25rem;
-    }
-
-    .drawer-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    .drawer-close {
-      background: var(--surface-white);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .drawer-body {
-      padding: 1.5rem 1.75rem;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-dark);
-    }
-
-    .field-control {
-      width: 100%;
-      padding: 0.72rem 0.9rem;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--text-dark);
-      background: var(--surface-tint);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-    }
-
-    .field-control:focus {
-      outline: none;
-      background: #FFFFFF;
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(158, 130, 76, 0.14);
-    }
-
-    .method-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-    }
-
-    .method-option {
-      cursor: pointer;
-    }
-
-    .method-option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .method-option span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.62rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-tint);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border: 1px solid transparent;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
+    .btn-secondary { color: var(--text-dark); background: var(--surface-white); border-color: var(--border-subtle); }
+    .btn-secondary:hover { background: var(--surface-tint); }
+    .btn-primary { color: #FFFFFF; background: linear-gradient(180deg, #A98D56 0%, var(--gold-primary) 100%); box-shadow: 0 6px 16px rgba(158, 130, 76, 0.22); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(158, 130, 76, 0.28); }
+    .btn-danger { color: var(--red-text); background: var(--red-bg); }
+    .btn-danger:hover { background: #F5DADA; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.76rem; border-radius: 8px; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
 
-    .method-option input:checked + span {
-      color: var(--gold-primary);
-      background: var(--gold-soft);
-      border-color: var(--gold-primary);
-    }
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section.is-active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .drawer-footer {
-      margin-top: auto;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+    .kpi-card { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem 1.5rem; box-shadow: var(--shadow-card); }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.45rem; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.35rem; }
+    .kpi-trend { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+    .kpi-trend.warn { color: var(--amber-text); }
+    .kpi-trend.good { color: var(--green-text); }
 
-    /* Toast Notification */
-    .toast-banner {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: #231F18;
-      color: #FAF7F2;
-      padding: 0.85rem 1.25rem;
-      border-radius: 10px;
-      border-left: 4px solid #9E824C;
-      font-size: 0.85rem;
-      font-weight: 500;
-      box-shadow: 0 12px 28px rgba(35, 31, 24, 0.22);
-      transform: translateY(130%);
-      opacity: 0;
-      transition: transform 0.28s ease, opacity 0.28s ease;
-      z-index: 60;
-    }
+    .content-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
 
-    .toast-banner.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    .panel-card { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .panel-header { padding: 1.35rem 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .panel-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--text-dark); }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1200px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .filter-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .filter-pill { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); background: var(--surface-tint); border: 1px solid var(--border-subtle); padding: 0.35rem 0.75rem; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; }
+    .filter-pill.active, .filter-pill:hover { color: var(--gold-primary); background: var(--gold-soft); border-color: var(--gold-primary); }
 
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); background: var(--surface-tint); padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+    td { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.86rem; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #FDFBF7; }
+
+    .unit-name { font-weight: 600; color: var(--text-dark); display: block; }
+    .unit-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-paid { background: var(--green-bg); color: var(--green-text); }
+    .status-pending { background: var(--amber-bg); color: var(--amber-text); }
+    .status-overdue { background: var(--red-bg); color: var(--red-text); }
+    .status-neutral { background: var(--surface-tint); color: var(--text-muted); }
+
+    .row-actions { display: flex; gap: 0.4rem; }
+
+    .toolbar-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; padding: 1.35rem 1.5rem 0; }
+    .search-box { padding: 0.62rem 0.95rem; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--surface-white); font-size: 0.85rem; color: var(--text-dark); min-width: 240px; }
+    .search-box:focus { outline: none; border-color: var(--gold-primary); }
+
+    .empty-state { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+
+    /* Slide-over drawer (shared) */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(35, 31, 24, 0.38); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; z-index: 40; }
+    .drawer-backdrop.is-open { opacity: 1; visibility: visible; }
+    .side-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 460px; background: var(--surface-white); border-left: 1px solid var(--border-subtle); box-shadow: -16px 0 48px rgba(35, 31, 24, 0.12); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); z-index: 50; }
+    .side-drawer.is-open { transform: translateX(0); }
+    .drawer-header { padding: 1.5rem 1.75rem; background: var(--bg-cream); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: flex-start; }
+    .drawer-kicker { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-primary); margin-bottom: 0.25rem; }
+    .drawer-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); }
+    .drawer-close { background: var(--surface-white); border: 1px solid var(--border-subtle); color: var(--text-muted); width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .drawer-body { padding: 1.5rem 1.75rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.1rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field-label { font-size: 0.78rem; font-weight: 600; color: var(--text-dark); }
+    .field-control { width: 100%; padding: 0.68rem 0.85rem; font-size: 0.86rem; color: var(--text-dark); background: var(--surface-tint); border: 1px solid var(--border-subtle); border-radius: 10px; }
+    .field-control:focus { outline: none; background: #FFFFFF; border-color: var(--gold-primary); box-shadow: 0 0 0 3px rgba(158, 130, 76, 0.14); }
+    .field-hint { font-size: 0.74rem; color: var(--text-muted); }
+    .field-error { font-size: 0.78rem; color: var(--red-text); display: none; }
+    .field-error.show { display: block; }
+    .drawer-footer { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end; gap: 0.75rem; }
+
+    .toast-banner { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #231F18; color: #FAF7F2; padding: 0.85rem 1.25rem; border-radius: 10px; border-left: 4px solid #9E824C; font-size: 0.85rem; font-weight: 500; box-shadow: 0 12px 28px rgba(35, 31, 24, 0.22); transform: translateY(130%); opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; z-index: 60; max-width: 360px; }
+    .toast-banner.show { transform: translateY(0); opacity: 1; }
+    .toast-banner.error { border-left-color: var(--red-text); }
+
+    @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 820px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-      .sidebar.mobile-open {
-        transform: translateX(0);
-        box-shadow: 12px 0 36px rgba(35, 31, 24, 0.16);
-      }
-      .mobile-bar {
-        display: flex;
-      }
-      .main-wrap {
-        margin-left: 0;
-      }
-      .main-content {
-        padding: 1.5rem;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-      .field-row {
-        grid-template-columns: 1fr;
-      }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); box-shadow: 12px 0 36px rgba(35, 31, 24, 0.16); }
+      .mobile-bar { display: flex; }
+      .main-wrap { margin-left: 0; }
+      .main-content { padding: 1.25rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .toolbar-row { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: 0; }
     }
   </style>
 </head>
 <body>
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebarNav">
-    <div class="sidebar-brand">
-      <div class="brand-emblem" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-          <path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.8"/>
-          <path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
+
+  <!-- =========================================================
+       SETUP SCREEN (first run — creates the owner account)
+       ========================================================= -->
+  <div class="auth-wrap" id="setupScreen" style="display:none;">
+    <div class="auth-card">
+      <div class="auth-emblem" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.8"/><path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
-      <div class="brand-text-wrap">
-        <span class="brand-kicker">Rental Manager</span>
-        <span class="brand-name">SILAYO'RESIDENCE.</span>
-      </div>
+      <div class="auth-kicker">Welcome</div>
+      <h1 class="auth-title">Set up your property account</h1>
+      <div class="auth-error" id="setupError"></div>
+      <form id="setupForm">
+        <div class="form-field" style="margin-bottom:1rem;">
+          <label class="field-label" for="setupBusiness">Business / property name</label>
+          <input class="field-control" id="setupBusiness" required minlength="2" maxlength="120" placeholder="e.g. Silayo'Residence" />
+        </div>
+        <div class="form-field" style="margin-bottom:1rem;">
+          <label class="field-label" for="setupUsername">Owner username</label>
+          <input class="field-control" id="setupUsername" required minlength="3" maxlength="60" autocomplete="username" />
+        </div>
+        <div class="form-field" style="margin-bottom:1.4rem;">
+          <label class="field-label" for="setupPassword">Password</label>
+          <input class="field-control" id="setupPassword" type="password" required minlength="8" maxlength="100" autocomplete="new-password" />
+          <span class="field-hint">At least 8 characters.</span>
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="setupSubmit">Create owner account</button>
+      </form>
     </div>
-
-    <ul class="nav-list">
-      <li>
-        <a href="#overview" class="nav-link active">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Overview
-        </a>
-      </li>
-      <li>
-        <a href="#units" class="nav-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Apartments &amp; Units
-        </a>
-      </li>
-      <li>
-        <a href="#tenants" class="nav-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Tenants &amp; Leases
-        </a>
-      </li>
-      <li>
-        <a href="#payments" class="nav-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          Rent Collections
-        </a>
-      </li>
-      <li>
-        <a href="#maintenance" class="nav-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          Maintenance
-        </a>
-      </li>
-    </ul>
-
-    <div class="sidebar-footer">
-      <div class="avatar-circle">SR</div>
-      <div class="user-info">
-        <strong>Property Admin</strong>
-        <span>Silayo'Residence</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Wrapper -->
-  <div class="main-wrap">
-    <!-- Mobile Top Bar -->
-    <div class="mobile-bar">
-      <span class="brand-name">SILAYO'RESIDENCE.</span>
-      <button type="button" class="menu-toggle" id="mobileMenuBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        Menu
-      </button>
-    </div>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div>
-          <h1 class="page-title">Property Overview</h1>
-          <p class="page-subtitle">December 2026 &bull; Occupancy, rent roll, and active maintenance</p>
-        </div>
-        <div class="topbar-actions">
-          <button type="button" class="btn-secondary" id="exportBtn">Export Statement</button>
-          <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
-        </div>
-      </header>
-
-      <!-- =========================================================
-           TAB 1: OVERVIEW
-           ========================================================= -->
-      <div id="view-overview" class="view-section is-active">
-        <section class="kpi-grid" aria-label="Key Performance Metrics">
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Occupancy Rate</div>
-              <div class="kpi-value">22 / 24</div>
-              <div class="kpi-trend">2 units ready for lease</div>
-            </div>
-            <div class="ring-wrap" aria-hidden="true">
-              <svg width="54" height="54" viewBox="0 0 54 54">
-                <circle cx="27" cy="27" r="22" fill="none" stroke="#E8E1D5" stroke-width="5"/>
-                <circle cx="27" cy="27" r="22" fill="none" stroke="#9E824C" stroke-width="5"
-                  stroke-dasharray="138.2" stroke-dashoffset="11.5" stroke-linecap="round"
-                  transform="rotate(-90 27 27)"/>
-              </svg>
-              <span class="ring-text">92%</span>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Collected (Dec)</div>
-              <div class="kpi-value">TZS 14.8M</div>
-              <div class="kpi-trend">+8.4% vs last month</div>
-            </div>
-            <svg width="64" height="36" viewBox="0 0 64 36" fill="none" aria-hidden="true">
-              <path d="M2 28L16 22L28 25L44 12L62 6" stroke="#9E824C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="62" cy="6" r="3.5" fill="#9E824C"/>
-            </svg>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Outstanding Rent</div>
-              <div class="kpi-value">TZS 1.65M</div>
-              <div class="kpi-trend warn">3 invoices awaiting settlement</div>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Active Requests</div>
-              <div class="kpi-value">3 Open</div>
-              <div class="kpi-trend neutral">1 scheduled today</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="content-grid">
-          <div class="panel-card">
-            <div class="panel-header">
-              <h2 class="panel-title">Tenant &amp; Rent Status</h2>
-              <div class="filter-group" id="overviewStatusFilters">
-                <button type="button" class="filter-pill active" data-filter="all">All</button>
-                <button type="button" class="filter-pill" data-filter="paid">Paid</button>
-                <button type="button" class="filter-pill" data-filter="pending">Pending</button>
-                <button type="button" class="filter-pill" data-filter="overdue">Overdue</button>
-              </div>
-            </div>
-
-            <div class="table-responsive">
-              <table id="overviewTable">
-                <thead>
-                  <tr>
-                    <th>Unit &amp; Wing</th>
-                    <th>Tenant</th>
-                    <th>Monthly Rent</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr data-status="paid">
-                    <td>
-                      <div class="unit-cell">
-                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=120&q=80" alt="Suite A-101" />
-                        <div>
-                          <span class="unit-name">Suite A-101</span>
-                          <span class="unit-sub">2 Bedroom &bull; Garden View</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="unit-name">Neema Mushi</span>
-                      <span class="unit-sub">+255 754 210 889</span>
-                    </td>
-                    <td><strong>TZS 750,000</strong></td>
-                    <td>05 Dec 2026</td>
-                    <td><span class="status-badge status-paid">Paid</span></td>
-                  </tr>
-
-                  <tr data-status="pending">
-                    <td>
-                      <div class="unit-cell">
-                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=120&q=80" alt="Suite A-104" />
-                        <div>
-                          <span class="unit-name">Suite A-104</span>
-                          <span class="unit-sub">1 Bedroom &bull; Courtyard</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="unit-name">Kelvin Swai</span>
-                      <span class="unit-sub">+255 713 409 112</span>
-                    </td>
-                    <td><strong>TZS 550,000</strong></td>
-                    <td>15 Dec 2026</td>
-                    <td><span class="status-badge status-pending">Pending</span></td>
-                  </tr>
-
-                  <tr data-status="paid">
-                    <td>
-                      <div class="unit-cell">
-                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=120&q=80" alt="Penthouse B-301" />
-                        <div>
-                          <span class="unit-name">Penthouse B-301</span>
-                          <span class="unit-sub">3 Bedroom &bull; Kilimanjaro View</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="unit-name">Dr. Emmanuel Lyimo</span>
-                      <span class="unit-sub">+255 768 992 340</span>
-                    </td>
-                    <td><strong>TZS 1,200,000</strong></td>
-                    <td>01 Dec 2026</td>
-                    <td><span class="status-badge status-paid">Paid</span></td>
-                  </tr>
-
-                  <tr data-status="overdue">
-                    <td>
-                      <div class="unit-cell">
-                        <img class="unit-thumb" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=120&q=80" alt="Suite B-202" />
-                        <div>
-                          <span class="unit-name">Suite B-202</span>
-                          <span class="unit-sub">2 Bedroom &bull; East Wing</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span class="unit-name">Grace Shirima</span>
-                      <span class="unit-sub">+255 784 615 023</span>
-                    </td>
-                    <td><strong>TZS 750,000</strong></td>
-                    <td>05 Dec 2026</td>
-                    <td><span class="status-badge status-overdue">Overdue</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <aside class="panel-card">
-            <div class="panel-header">
-              <h2 class="panel-title">Maintenance Queue</h2>
-              <span class="unit-sub">3 Active</span>
-            </div>
-
-            <div class="ticket-list">
-              <div class="ticket-item">
-                <div class="ticket-top">
-                  <span class="ticket-unit">Suite A-104</span>
-                  <span class="ticket-date">Today, 08:15</span>
-                </div>
-                <div class="ticket-title">Kitchen Sink Mixer Drip</div>
-                <p class="ticket-desc">Tenant reported slow valve leak under main sink; plumber assigned for 11:00 AM.</p>
-              </div>
-
-              <div class="ticket-item">
-                <div class="ticket-top">
-                  <span class="ticket-unit">Block B Corridor</span>
-                  <span class="ticket-date">Yesterday</span>
-                </div>
-                <div class="ticket-title">Stairwell Warm LED Replacement</div>
-                <p class="ticket-desc">Second-floor landing fixture flickering after evening timer switch-on.</p>
-              </div>
-
-              <div class="ticket-item">
-                <div class="ticket-top">
-                  <span class="ticket-unit">Suite B-202</span>
-                  <span class="ticket-date">11 Dec 2026</span>
-                </div>
-                <div class="ticket-title">Master Bedroom AC Servicing</div>
-                <p class="ticket-desc">Routine filter cleaning and refrigerant pressure check scheduled.</p>
-              </div>
-            </div>
-          </aside>
-        </section>
-      </div>
-
-      <!-- =========================================================
-           TAB 2: APARTMENTS & UNITS
-           ========================================================= -->
-      <div id="view-units" class="view-section">
-        <div class="toolbar-row">
-          <input type="search" class="search-box" id="unitSearchInput" placeholder="Search unit code, tenant, or wing..." />
-          <div class="filter-group" id="unitStatusFilters">
-            <button type="button" class="filter-pill active" data-unit-filter="all">All Units</button>
-            <button type="button" class="filter-pill" data-unit-filter="occupied">Occupied</button>
-            <button type="button" class="filter-pill" data-unit-filter="vacant">Vacant</button>
-          </div>
-        </div>
-
-        <div class="units-grid" id="unitsGrid">
-          <article class="unit-card" data-occupancy="occupied">
-            <img class="unit-card-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Suite A-101" />
-            <div class="unit-card-body">
-              <div class="unit-card-top">
-                <strong class="unit-name">Suite A-101</strong>
-                <span class="status-badge status-paid">Occupied</span>
-              </div>
-              <p class="unit-sub">Tenant: Neema Mushi &bull; Garden View</p>
-              <strong>TZS 750,000 / mo</strong>
-              <div class="unit-specs">
-                <span>2 Beds</span>
-                <span>2 Baths</span>
-                <span>115 sqm</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="unit-card" data-occupancy="vacant">
-            <img class="unit-card-img" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" alt="Suite A-102" />
-            <div class="unit-card-body">
-              <div class="unit-card-top">
-                <strong class="unit-name">Suite A-102</strong>
-                <span class="status-badge status-pending">Vacant</span>
-              </div>
-              <p class="unit-sub">Ready for move-in &bull; Ground Floor</p>
-              <strong>TZS 650,000 / mo</strong>
-              <div class="unit-specs">
-                <span>2 Beds</span>
-                <span>1 Bath</span>
-                <span>98 sqm</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="unit-card" data-occupancy="occupied">
-            <img class="unit-card-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80" alt="Penthouse B-301" />
-            <div class="unit-card-body">
-              <div class="unit-card-top">
-                <strong class="unit-name">Penthouse B-301</strong>
-                <span class="status-badge status-paid">Occupied</span>
-              </div>
-              <p class="unit-sub">Tenant: Dr. Emmanuel Lyimo &bull; Kilimanjaro View</p>
-              <strong>TZS 1,200,000 / mo</strong>
-              <div class="unit-specs">
-                <span>3 Beds</span>
-                <span>3 Baths</span>
-                <span>185 sqm</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="unit-card" data-occupancy="vacant">
-            <img class="unit-card-img" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" alt="Suite B-204" />
-            <div class="unit-card-body">
-              <div class="unit-card-top">
-                <strong class="unit-name">Suite B-204</strong>
-                <span class="status-badge status-pending">Vacant</span>
-              </div>
-              <p class="unit-sub">Freshly painted &bull; East Wing</p>
-              <strong>TZS 550,000 / mo</strong>
-              <div class="unit-specs">
-                <span>1 Bed</span>
-                <span>1 Bath</span>
-                <span>74 sqm</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- =========================================================
-           TAB 3: TENANTS & LEASES
-           ========================================================= -->
-      <div id="view-tenants" class="view-section">
-        <div class="panel-card">
-          <div class="panel-header">
-            <h2 class="panel-title">Active Tenant Directory &amp; Lease Terms</h2>
-            <input type="search" class="search-box" id="tenantSearchInput" placeholder="Filter by tenant or suite..." />
-          </div>
-          <div class="table-responsive">
-            <table id="tenantsTable">
-              <thead>
-                <tr>
-                  <th>Tenant Name</th>
-                  <th>Assigned Unit</th>
-                  <th>Phone &amp; Email</th>
-                  <th>Lease Period</th>
-                  <th>Security Deposit</th>
-                  <th>Lease Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Neema Mushi</strong></td>
-                  <td>Suite A-101</td>
-                  <td>+255 754 210 889<br><span class="unit-sub">neema.mushi@example.co.tz</span></td>
-                  <td>01 Jan 2026 – 31 Dec 2026</td>
-                  <td>TZS 1,500,000</td>
-                  <td><span class="status-badge status-paid">Active</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Kelvin Swai</strong></td>
-                  <td>Suite A-104</td>
-                  <td>+255 713 409 112<br><span class="unit-sub">k.swai@example.co.tz</span></td>
-                  <td>15 Mar 2026 – 14 Mar 2027</td>
-                  <td>TZS 1,100,000</td>
-                  <td><span class="status-badge status-paid">Active</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Dr. Emmanuel Lyimo</strong></td>
-                  <td>Penthouse B-301</td>
-                  <td>+255 768 992 340<br><span class="unit-sub">elyimo@example.co.tz</span></td>
-                  <td>01 Feb 2026 – 31 Jan 2027</td>
-                  <td>TZS 2,400,000</td>
-                  <td><span class="status-badge status-paid">Active</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Grace Shirima</strong></td>
-                  <td>Suite B-202</td>
-                  <td>+255 784 615 023<br><span class="unit-sub">g.shirima@example.co.tz</span></td>
-                  <td>01 Jan 2026 – 31 Dec 2026</td>
-                  <td>TZS 1,500,000</td>
-                  <td><span class="status-badge status-pending">Expiring Soon</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- =========================================================
-           TAB 4: RENT COLLECTIONS LEDGER
-           ========================================================= -->
-      <div id="view-payments" class="view-section">
-        <div class="panel-card">
-          <div class="panel-header">
-            <h2 class="panel-title">Rent Collections &amp; Receipts Ledger</h2>
-            <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
-          </div>
-          <div class="table-responsive">
-            <table id="ledgerTable">
-              <thead>
-                <tr>
-                  <th>Receipt / Invoice ID</th>
-                  <th>Date</th>
-                  <th>Unit &amp; Tenant</th>
-                  <th>Method &amp; Ref</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#RCP-2026-118</strong></td>
-                  <td>04 Dec 2026</td>
-                  <td>Suite A-101 &bull; Neema Mushi</td>
-                  <td>M-Pesa (BKL89X21MP)</td>
-                  <td><strong>TZS 750,000</strong></td>
-                  <td><span class="status-badge status-paid">Verified</span></td>
-                </tr>
-                <tr>
-                  <td><strong>#RCP-2026-117</strong></td>
-                  <td>01 Dec 2026</td>
-                  <td>Penthouse B-301 &bull; Dr. Emmanuel Lyimo</td>
-                  <td>CRDB Bank Transfer</td>
-                  <td><strong>TZS 1,200,000</strong></td>
-                  <td><span class="status-badge status-paid">Verified</span></td>
-                </tr>
-                <tr>
-                  <td><strong>#INV-2026-119</strong></td>
-                  <td>Due 15 Dec 2026</td>
-                  <td>Suite A-104 &bull; Kelvin Swai</td>
-                  <td>Awaiting Payment</td>
-                  <td><strong>TZS 550,000</strong></td>
-                  <td><span class="status-badge status-pending">Pending</span></td>
-                </tr>
-                <tr>
-                  <td><strong>#INV-2026-115</strong></td>
-                  <td>Due 05 Dec 2026</td>
-                  <td>Suite B-202 &bull; Grace Shirima</td>
-                  <td>Awaiting Payment</td>
-                  <td><strong>TZS 750,000</strong></td>
-                  <td><span class="status-badge status-overdue">Overdue</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- =========================================================
-           TAB 5: MAINTENANCE & WORK ORDERS
-           ========================================================= -->
-      <div id="view-maintenance" class="view-section">
-        <div class="panel-card">
-          <div class="panel-header">
-            <h2 class="panel-title">Maintenance &amp; Work Orders</h2>
-            <span class="unit-sub">Showing all active &amp; recent tickets</span>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ticket ID</th>
-                  <th>Location / Unit</th>
-                  <th>Issue Summary</th>
-                  <th>Assigned Technician</th>
-                  <th>Priority</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#MNT-042</strong></td>
-                  <td>Suite A-104</td>
-                  <td>Kitchen Sink Mixer Drip<br><span class="unit-sub">Reported Today, 08:15 AM</span></td>
-                  <td>Juma Mrema (Plumbing)</td>
-                  <td><span class="status-badge status-overdue">High</span></td>
-                  <td><span class="status-badge status-pending">In Progress</span></td>
-                </tr>
-                <tr>
-                  <td><strong>#MNT-041</strong></td>
-                  <td>Block B Corridor</td>
-                  <td>Stairwell Warm LED Replacement<br><span class="unit-sub">Second-floor landing fixture</span></td>
-                  <td>Hassan Ally (Electrical)</td>
-                  <td><span class="status-badge status-pending">Normal</span></td>
-                  <td><span class="status-badge status-pending">Scheduled</span></td>
-                </tr>
-                <tr>
-                  <td><strong>#MNT-040</strong></td>
-                  <td>Suite B-202</td>
-                  <td>Master Bedroom AC Servicing<br><span class="unit-sub">Filter cleaning &amp; gas check</span></td>
-                  <td>Kilimanjaro CoolTech</td>
-                  <td><span class="status-badge status-pending">Normal</span></td>
-                  <td><span class="status-badge status-paid">Completed</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </main>
   </div>
 
   <!-- =========================================================
-       SLIDE-OVER DRAWER: RECORD RENT PAYMENT
+       LOGIN SCREEN
        ========================================================= -->
-  <div class="drawer-backdrop" id="paymentBackdrop" aria-hidden="true"></div>
-
-  <aside
-    class="payment-drawer"
-    id="paymentDrawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="drawerTitle"
-    aria-hidden="true"
-  >
-    <div class="drawer-header">
-      <div>
-        <span class="drawer-kicker">Rent Collections</span>
-        <h2 class="drawer-title" id="drawerTitle">Record Rent Payment</h2>
+  <div class="auth-wrap" id="loginScreen" style="display:none;">
+    <div class="auth-card">
+      <div class="auth-emblem" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.8"/><path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
-      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close drawer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
+      <div class="auth-kicker" id="loginKicker">Rental Manager</div>
+      <h1 class="auth-title" id="loginBusinessName">Sign in</h1>
+      <div class="auth-error" id="loginError"></div>
+      <form id="loginForm">
+        <div class="form-field" style="margin-bottom:1rem;">
+          <label class="field-label" for="loginUsername">Username</label>
+          <input class="field-control" id="loginUsername" required autocomplete="username" />
+        </div>
+        <div class="form-field" style="margin-bottom:1.4rem;">
+          <label class="field-label" for="loginPassword">Password</label>
+          <input class="field-control" id="loginPassword" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="loginSubmit">Sign in</button>
+      </form>
     </div>
+  </div>
 
-    <form class="drawer-body" id="recordPaymentForm">
-      <div class="form-field">
-        <label class="field-label" for="unitSelect">Unit &amp; Tenant</label>
-        <select id="unitSelect" class="field-control" required>
-          <option value="" disabled selected>Select an occupied unit...</option>
-          <option value="Suite A-101" data-tenant="Neema Mushi" data-rent="750000">Suite A-101 — Neema Mushi</option>
-          <option value="Suite A-104" data-tenant="Kelvin Swai" data-rent="550000">Suite A-104 — Kelvin Swai (Pending)</option>
-          <option value="Penthouse B-301" data-tenant="Dr. Emmanuel Lyimo" data-rent="1200000">Penthouse B-301 — Dr. Emmanuel Lyimo</option>
-          <option value="Suite B-202" data-tenant="Grace Shirima" data-rent="750000">Suite B-202 — Grace Shirima (Overdue)</option>
-        </select>
+  <!-- =========================================================
+       MAIN APP SHELL
+       ========================================================= -->
+  <div id="app">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M4 15L16 5L28 15" stroke="#9E824C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13V26H24V13" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.25" stroke="#9E824C" stroke-width="1.8"/><path d="M16 20.25V23.5" stroke="#9E824C" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-kicker">Rental Manager</span>
+          <span class="brand-name" id="sidebarBusinessName">Property Dashboard</span>
+        </div>
       </div>
 
+      <ul class="nav-list">
+        <li><button type="button" class="nav-link active" data-tab="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Overview</button></li>
+        <li><button type="button" class="nav-link" data-tab="tenants"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Tenants &amp; Leases</button></li>
+        <li><button type="button" class="nav-link" data-tab="payments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Rent Collections</button></li>
+        <li><button type="button" class="nav-link" data-tab="staff" id="staffNavLink" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Staff Accounts</button></li>
+        <li><button type="button" class="nav-link" data-tab="settings" id="settingsNavLink" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Business Settings</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="avatar-circle" id="avatarInitials">—</div>
+        <div class="user-info">
+          <strong id="sidebarUsername">—</strong>
+          <span id="sidebarRole">—</span>
+        </div>
+        <button type="button" class="logout-btn" id="logoutBtn" title="Sign out" aria-label="Sign out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <div class="mobile-bar">
+        <span class="brand-name" id="mobileBusinessName">Silayo'Residence.</span>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Menu
+        </button>
+      </div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title" id="pageTitle">Property Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">Occupancy, rent roll, and collections</p>
+          </div>
+          <div class="topbar-actions" id="topbarActions">
+            <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
+          </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <div id="view-overview" class="view-section is-active">
+          <section class="kpi-grid" aria-label="Key performance metrics">
+            <div class="kpi-card">
+              <div class="kpi-label">Tenants</div>
+              <div class="kpi-value" id="kpiTenants">0</div>
+              <div class="kpi-trend" id="kpiTenantsTrend">&nbsp;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Collected this month</div>
+              <div class="kpi-value" id="kpiCollected">TZS 0</div>
+              <div class="kpi-trend good" id="kpiCollectedTrend">&nbsp;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overdue tenants</div>
+              <div class="kpi-value" id="kpiOverdue">0</div>
+              <div class="kpi-trend warn" id="kpiOverdueTrend">&nbsp;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Expected monthly rent</div>
+              <div class="kpi-value" id="kpiExpected">TZS 0</div>
+              <div class="kpi-trend" id="kpiExpectedTrend">&nbsp;</div>
+            </div>
+          </section>
+
+          <section class="content-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">Tenant &amp; Rent Status</h2>
+                <div class="filter-group" id="overviewStatusFilters">
+                  <button type="button" class="filter-pill active" data-filter="all">All</button>
+                  <button type="button" class="filter-pill" data-filter="paid">Current</button>
+                  <button type="button" class="filter-pill" data-filter="pending">Due Soon</button>
+                  <button type="button" class="filter-pill" data-filter="overdue">Overdue</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table id="overviewTable">
+                  <thead><tr><th>House</th><th>Tenant</th><th>Monthly Rent</th><th>Paid Through</th><th>Status</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="overviewEmpty" style="display:none;">No tenants yet. Add one from the Tenants &amp; Leases tab.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TENANTS & LEASES -->
+        <div id="view-tenants" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Tenant Directory</h2>
+              <button type="button" class="btn-primary" data-open-tenant>+ Add Tenant</button>
+            </div>
+            <div class="toolbar-row">
+              <input type="search" class="search-box" id="tenantSearchInput" placeholder="Filter by name, house, or ID..." />
+            </div>
+            <div class="table-responsive">
+              <table id="tenantsTable">
+                <thead><tr><th>Tenant Name</th><th>House</th><th>ID</th><th>Phone</th><th>Monthly Rent</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="tenantsEmpty" style="display:none;">No tenants yet.</div>
+          </div>
+        </div>
+
+        <!-- RENT COLLECTIONS -->
+        <div id="view-payments" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Rent Collections &amp; Receipts Ledger</h2>
+              <button type="button" class="btn-primary" data-open-payment>+ Record Payment</button>
+            </div>
+            <div class="table-responsive">
+              <table id="ledgerTable">
+                <thead><tr><th>Receipt</th><th>Paid On</th><th>Tenant &amp; House</th><th>Covers</th><th>Amount</th><th>Recorded By</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="paymentsEmpty" style="display:none;">No payments recorded yet.</div>
+          </div>
+        </div>
+
+        <!-- STAFF (owner only) -->
+        <div id="view-staff" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Staff Accounts</h2>
+              <button type="button" class="btn-primary" data-open-staff>+ Add Staff</button>
+            </div>
+            <div class="table-responsive">
+              <table id="staffTable">
+                <thead><tr><th>Username</th><th>Role</th><th>Status</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS (owner only) -->
+        <div id="view-settings" class="view-section">
+          <div class="panel-card">
+            <div class="panel-header"><h2 class="panel-title">Business Settings</h2></div>
+            <form id="businessForm" style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem;max-width:420px;">
+              <div class="form-field">
+                <label class="field-label" for="businessNameInput">Business / property name</label>
+                <input class="field-control" id="businessNameInput" required minlength="2" maxlength="120" />
+              </div>
+              <div><button type="submit" class="btn-primary">Save changes</button></div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWER: RECORD RENT PAYMENT
+       ========================================================= -->
+  <div class="drawer-backdrop" id="paymentBackdrop"></div>
+  <aside class="side-drawer" id="paymentDrawer" role="dialog" aria-modal="true" aria-labelledby="paymentDrawerTitle">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">Rent Collections</span><h2 class="drawer-title" id="paymentDrawerTitle">Record Rent Payment</h2></div>
+      <button type="button" class="drawer-close" id="closePaymentDrawerBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <form class="drawer-body" id="recordPaymentForm">
+      <div class="auth-error" id="paymentFormError"></div>
+      <div class="form-field">
+        <label class="field-label" for="paymentTenantSelect">Tenant &amp; house</label>
+        <select id="paymentTenantSelect" class="field-control" required><option value="" disabled selected>Select a tenant...</option></select>
+      </div>
       <div class="field-row">
         <div class="form-field">
-          <label class="field-label" for="amountInput">Amount Paid (TZS)</label>
-          <input type="number" id="amountInput" class="field-control" placeholder="e.g. 550000" min="1000" step="500" required />
+          <label class="field-label" for="paymentAmountInput">Amount Paid (TZS)</label>
+          <input type="number" id="paymentAmountInput" class="field-control" min="1" step="1" required />
         </div>
-
         <div class="form-field">
-          <label class="field-label" for="paymentDate">Payment Date</label>
-          <input type="date" id="paymentDate" class="field-control" required />
+          <label class="field-label" for="paymentDateInput">Payment Date</label>
+          <input type="date" id="paymentDateInput" class="field-control" required />
         </div>
       </div>
-
-      <div class="form-field">
-        <label class="field-label" for="billingMonth">Billing Period</label>
-        <select id="billingMonth" class="field-control" required>
-          <option value="December 2026" selected>December 2026</option>
-          <option value="January 2027">January 2027</option>
-          <option value="Q1 2027 (3 Months)">Q1 2027 (3 Months Advance)</option>
-        </select>
-      </div>
-
-      <div class="form-field">
-        <span class="field-label">Payment Method</span>
-        <div class="method-grid">
-          <label class="method-option">
-            <input type="radio" name="paymentMethod" value="M-Pesa" checked />
-            <span>M-Pesa</span>
-          </label>
-          <label class="method-option">
-            <input type="radio" name="paymentMethod" value="Tigo Pesa" />
-            <span>Tigo Pesa</span>
-          </label>
-          <label class="method-option">
-            <input type="radio" name="paymentMethod" value="Bank Transfer" />
-            <span>Bank Transfer</span>
-          </label>
-          <label class="method-option">
-            <input type="radio" name="paymentMethod" value="Cash" />
-            <span>Cash</span>
-          </label>
+      <div class="field-row">
+        <div class="form-field">
+          <label class="field-label" for="paymentStartInput">Lease period starts</label>
+          <input type="date" id="paymentStartInput" class="field-control" required />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="paymentMonthsSelect">Months covered</label>
+          <select id="paymentMonthsSelect" class="field-control" required>
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12" selected>12 months</option>
+          </select>
         </div>
       </div>
-
-      <div class="form-field">
-        <label class="field-label" for="referenceInput">Transaction / Receipt ID</label>
-        <input type="text" id="referenceInput" class="field-control" placeholder="e.g. BKL89X21MP or Receipt #120" />
-      </div>
-
       <div class="drawer-footer">
-        <button type="button" class="btn-secondary" id="cancelDrawerBtn">Cancel</button>
-        <button type="submit" class="btn-primary">Save &amp; Issue Receipt</button>
+        <button type="button" class="btn-secondary" id="cancelPaymentDrawerBtn">Cancel</button>
+        <button type="submit" class="btn-primary" id="paymentSubmitBtn">Save &amp; Issue Receipt</button>
       </div>
     </form>
   </aside>
 
-  <!-- Toast Notification -->
+  <!-- =========================================================
+       DRAWER: ADD / EDIT TENANT
+       ========================================================= -->
+  <div class="drawer-backdrop" id="tenantBackdrop"></div>
+  <aside class="side-drawer" id="tenantDrawer" role="dialog" aria-modal="true" aria-labelledby="tenantDrawerTitle">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">Tenants &amp; Leases</span><h2 class="drawer-title" id="tenantDrawerTitle">Add Tenant</h2></div>
+      <button type="button" class="drawer-close" id="closeTenantDrawerBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <form class="drawer-body" id="tenantForm">
+      <div class="auth-error" id="tenantFormError"></div>
+      <input type="hidden" id="tenantIdInput" />
+      <div class="field-row">
+        <div class="form-field"><label class="field-label" for="tenantFirstName">First name</label><input class="field-control" id="tenantFirstName" required maxlength="60" /></div>
+        <div class="form-field"><label class="field-label" for="tenantSecondName">Middle name</label><input class="field-control" id="tenantSecondName" required maxlength="60" /></div>
+      </div>
+      <div class="form-field"><label class="field-label" for="tenantLastName">Last name</label><input class="field-control" id="tenantLastName" required maxlength="60" /></div>
+      <div class="field-row">
+        <div class="form-field">
+          <label class="field-label" for="tenantIdType">ID type</label>
+          <select class="field-control" id="tenantIdType" required>
+            <option value="National ID (NIDA)">National ID (NIDA)</option>
+            <option value="Passport">Passport</option>
+          </select>
+        </div>
+        <div class="form-field"><label class="field-label" for="tenantIdNumber">ID / passport number</label><input class="field-control" id="tenantIdNumber" required maxlength="40" /></div>
+      </div>
+      <div class="field-row">
+        <div class="form-field"><label class="field-label" for="tenantHouseNumber">House number</label><input class="field-control" id="tenantHouseNumber" required maxlength="20" /></div>
+        <div class="form-field"><label class="field-label" for="tenantPhone">Phone</label><input class="field-control" id="tenantPhone" maxlength="30" placeholder="+255 ..." /></div>
+      </div>
+      <div class="form-field"><label class="field-label" for="tenantMonthlyRent">Monthly rent (TZS)</label><input type="number" class="field-control" id="tenantMonthlyRent" required min="1" step="1" /></div>
+      <div class="drawer-footer">
+        <button type="button" class="btn-secondary" id="cancelTenantDrawerBtn">Cancel</button>
+        <button type="submit" class="btn-primary" id="tenantSubmitBtn">Save Tenant</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- =========================================================
+       DRAWER: ADD STAFF
+       ========================================================= -->
+  <div class="drawer-backdrop" id="staffBackdrop"></div>
+  <aside class="side-drawer" id="staffDrawer" role="dialog" aria-modal="true" aria-labelledby="staffDrawerTitle">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">Staff Accounts</span><h2 class="drawer-title" id="staffDrawerTitle">Add Staff Member</h2></div>
+      <button type="button" class="drawer-close" id="closeStaffDrawerBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <form class="drawer-body" id="staffForm">
+      <div class="auth-error" id="staffFormError"></div>
+      <div class="form-field"><label class="field-label" for="staffUsername">Username</label><input class="field-control" id="staffUsername" required minlength="3" maxlength="60" autocomplete="off" /></div>
+      <div class="form-field"><label class="field-label" for="staffPassword">Temporary password</label><input class="field-control" id="staffPassword" type="password" required minlength="8" maxlength="100" autocomplete="new-password" /><span class="field-hint">Share this with the staff member; they can't change it here yet.</span></div>
+      <div class="drawer-footer">
+        <button type="button" class="btn-secondary" id="cancelStaffDrawerBtn">Cancel</button>
+        <button type="submit" class="btn-primary" id="staffSubmitBtn">Create Account</button>
+      </div>
+    </form>
+  </aside>
+
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+  (function () {
+    'use strict';
+
+    /* ---------------------------------------------------------
+       API HELPER
+       --------------------------------------------------------- */
+    const TOKEN_KEY = 'rm_token';
+    const getToken = () => localStorage.getItem(TOKEN_KEY);
+    const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
+    const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+    async function api(path, opts) {
+      opts = opts || {};
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      const token = getToken();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(path, Object.assign({}, opts, { headers }));
+      if (res.status === 204) return null;
+      let data = null;
+      try { data = await res.json(); } catch (e) { /* no body */ }
+      if (!res.ok) {
+        const msg = (data && data.detail) ? data.detail : ('Request failed (' + res.status + ')');
+        const err = new Error(msg);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    function showToast(message, isError) {
       const toast = document.getElementById('toastBanner');
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3800);
+      toast.textContent = message;
+      toast.classList.toggle('error', !!isError);
+      toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    function fmtMoney(n) { return 'TZS ' + Number(n || 0).toLocaleString(); }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+    function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+    /* ---------------------------------------------------------
+       STATE
+       --------------------------------------------------------- */
+    let ME = null;          // { username, role, business }
+    let TENANTS = [];
+    let PAYMENTS = [];
+    let STAFF = [];
+
+    /* ---------------------------------------------------------
+       BOOTSTRAP — decide which screen to show
+       --------------------------------------------------------- */
+    async function boot() {
+      let status;
+      try {
+        status = await api('/api/status');
+      } catch (e) {
+        showToast('Could not reach the server. Check your connection.', true);
+        return;
       }
 
-      /* -------------------------------------------------------
-         1. SIDEBAR TAB ROUTING & MOBILE DRAWER
-         ------------------------------------------------------- */
-      const viewMeta = {
-        overview: {
-          title: 'Property Overview',
-          subtitle: 'December 2026 • Occupancy, rent roll, and active maintenance'
-        },
-        units: {
-          title: 'Apartments & Units',
-          subtitle: '24 total residential units across Wing A and Wing B'
-        },
-        tenants: {
-          title: 'Tenants & Leases',
-          subtitle: 'Active lease agreements, contact directory, and security deposits'
-        },
-        payments: {
-          title: 'Rent Collections',
-          subtitle: 'Verified mobile money, bank transfer receipts, and open invoices'
-        },
-        maintenance: {
-          title: 'Maintenance & Work Orders',
-          subtitle: 'Track technician assignments, repairs, and preventive servicing'
-        }
-      };
-
-      const sidebarNav = document.getElementById('sidebarNav');
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const navLinks = document.querySelectorAll('.nav-list .nav-link');
-      const sections = document.querySelectorAll('.view-section');
-      const pageTitle = document.querySelector('.page-title');
-      const pageSubtitle = document.querySelector('.page-subtitle');
-
-      function activateTab(tabKey) {
-        const key = viewMeta[tabKey] ? tabKey : 'overview';
-
-        navLinks.forEach((link) => {
-          const hrefKey = link.getAttribute('href').replace('#', '');
-          link.classList.toggle('active', hrefKey === key);
-        });
-
-        sections.forEach((sec) => {
-          sec.classList.toggle('is-active', sec.id === `view-${key}`);
-        });
-
-        if (pageTitle) pageTitle.textContent = viewMeta[key].title;
-        if (pageSubtitle) pageSubtitle.textContent = viewMeta[key].subtitle;
-        sidebarNav.classList.remove('mobile-open');
+      if (status.needs_setup) {
+        document.getElementById('setupScreen').style.display = 'flex';
+        return;
       }
 
-      navLinks.forEach((link) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const tabKey = link.getAttribute('href').replace('#', '');
-          history.pushState(null, '', `#${tabKey}`);
-          activateTab(tabKey);
-        });
-      });
+      document.getElementById('loginBusinessName').textContent = status.business || 'Sign in';
 
-      mobileMenuBtn.addEventListener('click', () => {
-        sidebarNav.classList.toggle('mobile-open');
-      });
-
-      window.addEventListener('hashchange', () => {
-        activateTab(window.location.hash.replace('#', ''));
-      });
-
-      activateTab(window.location.hash.replace('#', '') || 'overview');
-
-      /* -------------------------------------------------------
-         2. OVERVIEW & UNITS FILTERING
-         ------------------------------------------------------- */
-      document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-
-          document.querySelectorAll('#overviewTable tbody tr').forEach((row) => {
-            const status = row.getAttribute('data-status');
-            row.style.display = (filter === 'all' || status === filter) ? '' : 'none';
-          });
-        });
-      });
-
-      const unitSearchInput = document.getElementById('unitSearchInput');
-      const unitCards = document.querySelectorAll('#unitsGrid .unit-card');
-      let currentUnitFilter = 'all';
-
-      function filterUnits() {
-        const query = (unitSearchInput.value || '').toLowerCase().trim();
-        unitCards.forEach((card) => {
-          const matchesOccupancy = currentUnitFilter === 'all' || card.getAttribute('data-occupancy') === currentUnitFilter;
-          const matchesText = card.textContent.toLowerCase().includes(query);
-          card.style.display = (matchesOccupancy && matchesText) ? '' : 'none';
-        });
+      const token = getToken();
+      if (!token) {
+        document.getElementById('loginScreen').style.display = 'flex';
+        return;
       }
 
-      if (unitSearchInput) {
-        unitSearchInput.addEventListener('input', filterUnits);
+      try {
+        ME = await api('/api/me');
+        await enterApp();
+      } catch (e) {
+        clearToken();
+        document.getElementById('loginScreen').style.display = 'flex';
       }
+    }
 
-      document.querySelectorAll('#unitStatusFilters .filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#unitStatusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentUnitFilter = btn.getAttribute('data-unit-filter');
-          filterUnits();
+    async function enterApp() {
+      document.getElementById('setupScreen').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'none';
+
+      const isOwner = ME.role === 'owner';
+      document.getElementById('sidebarBusinessName').textContent = ME.business || 'Property Dashboard';
+      document.getElementById('mobileBusinessName').textContent = (ME.business || 'Property Dashboard') + '.';
+      document.getElementById('sidebarUsername').textContent = ME.username;
+      document.getElementById('sidebarRole').textContent = ME.role;
+      document.getElementById('avatarInitials').textContent = ME.username.slice(0, 2).toUpperCase();
+      document.getElementById('staffNavLink').hidden = !isOwner;
+      document.getElementById('settingsNavLink').hidden = !isOwner;
+      document.getElementById('businessNameInput').value = ME.business || '';
+
+      document.getElementById('app').classList.add('ready');
+
+      await Promise.all([loadTenants(), loadPayments()]);
+      if (isOwner) await loadStaff();
+      renderOverview();
+      renderTenantsTable();
+      renderLedger();
+      activateTab(location.hash.replace('#', '') || 'overview');
+    }
+
+    async function loadTenants() { TENANTS = await api('/api/tenants'); }
+    async function loadPayments() { PAYMENTS = await api('/api/payments'); }
+    async function loadStaff() { STAFF = await api('/api/users'); }
+
+    /* ---------------------------------------------------------
+       SETUP FORM
+       --------------------------------------------------------- */
+    document.getElementById('setupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('setupError');
+      errBox.classList.remove('show');
+      const btn = document.getElementById('setupSubmit');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/setup', {
+          method: 'POST',
+          body: JSON.stringify({
+            business: document.getElementById('setupBusiness').value.trim(),
+            username: document.getElementById('setupUsername').value.trim(),
+            password: document.getElementById('setupPassword').value
+          })
         });
-      });
-
-      const tenantSearchInput = document.getElementById('tenantSearchInput');
-      if (tenantSearchInput) {
-        tenantSearchInput.addEventListener('input', () => {
-          const query = tenantSearchInput.value.toLowerCase().trim();
-          document.querySelectorAll('#tenantsTable tbody tr').forEach((row) => {
-            row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
-          });
-        });
-      }
-
-      /* -------------------------------------------------------
-         3. RECORD PAYMENT DRAWER
-         ------------------------------------------------------- */
-      const drawer = document.getElementById('paymentDrawer');
-      const backdrop = document.getElementById('paymentBackdrop');
-      const closeBtn = document.getElementById('closeDrawerBtn');
-      const cancelBtn = document.getElementById('cancelDrawerBtn');
-      const form = document.getElementById('recordPaymentForm');
-      const unitSelect = document.getElementById('unitSelect');
-      const amountInput = document.getElementById('amountInput');
-      const paymentDate = document.getElementById('paymentDate');
-      const referenceInput = document.getElementById('referenceInput');
-
-      paymentDate.value = new Date().toISOString().split('T')[0];
-
-      function openDrawer() {
-        drawer.classList.add('is-open');
-        backdrop.classList.add('is-open');
-        drawer.setAttribute('aria-hidden', 'false');
-        backdrop.setAttribute('aria-hidden', 'false');
-        unitSelect.focus();
-      }
-
-      function closeDrawer() {
-        drawer.classList.remove('is-open');
-        backdrop.classList.remove('is-open');
-        drawer.setAttribute('aria-hidden', 'true');
-        backdrop.setAttribute('aria-hidden', 'true');
-      }
-
-      document.querySelectorAll('[data-open-payment]').forEach((btn) => {
-        btn.addEventListener('click', openDrawer);
-      });
-      closeBtn.addEventListener('click', closeDrawer);
-      cancelBtn.addEventListener('click', closeDrawer);
-      backdrop.addEventListener('click', closeDrawer);
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-          closeDrawer();
-        }
-      });
-
-      unitSelect.addEventListener('change', () => {
-        const selectedOption = unitSelect.options[unitSelect.selectedIndex];
-        const expectedRent = selectedOption.getAttribute('data-rent');
-        if (expectedRent) amountInput.value = expectedRent;
-      });
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const selectedOption = unitSelect.options[unitSelect.selectedIndex];
-        const unitName = unitSelect.value;
-        const tenantName = selectedOption.getAttribute('data-tenant');
-        const formattedAmount = Number(amountInput.value).toLocaleString();
-        const method = form.querySelector('input[name="paymentMethod"]:checked').value;
-        const refText = referenceInput.value.trim() ? ` (${referenceInput.value.trim()})` : '';
-
-        // Update Overview table status
-        document.querySelectorAll('#overviewTable tbody tr').forEach((row) => {
-          const unitCell = row.querySelector('.unit-name');
-          if (unitCell && unitCell.textContent.trim() === unitName) {
-            row.setAttribute('data-status', 'paid');
-            const badge = row.querySelector('.status-badge');
-            if (badge) {
-              badge.className = 'status-badge status-paid';
-              badge.textContent = 'Paid';
-            }
-          }
-        });
-
-        // Prepend new verified receipt row into Rent Collections ledger
-        const ledgerBody = document.querySelector('#ledgerTable tbody');
-        if (ledgerBody) {
-          const newRow = document.createElement('tr');
-          const randomReceipt = Math.floor(120 + Math.random() * 80);
-          newRow.innerHTML = `
-            <td><strong>#RCP-2026-${randomReceipt}</strong></td>
-            <td>${paymentDate.value}</td>
-            <td>${unitName} &bull; ${tenantName}</td>
-            <td>${method}${refText}</td>
-            <td><strong>TZS ${formattedAmount}</strong></td>
-            <td><span class="status-badge status-paid">Verified</span></td>
-          `;
-          ledgerBody.prepend(newRow);
-        }
-
-        closeDrawer();
-        form.reset();
-        paymentDate.value = new Date().toISOString().split('T')[0];
-        showToast(`Recorded TZS ${formattedAmount} (${method}) for ${tenantName} — ${unitName}`);
-      });
-
-      // Export Statement button feedback
-      const exportBtn = document.getElementById('exportBtn');
-      if (exportBtn) {
-        exportBtn.addEventListener('click', () => {
-          window.print();
-        });
+        setToken(data.token);
+        ME = await api('/api/me');
+        await enterApp();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
       }
     });
+
+    /* ---------------------------------------------------------
+       LOGIN FORM
+       --------------------------------------------------------- */
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('loginError');
+      errBox.classList.remove('show');
+      const btn = document.getElementById('loginSubmit');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('loginUsername').value.trim(),
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        setToken(data.token);
+        ME = await api('/api/me');
+        await enterApp();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      clearToken();
+      ME = null;
+      document.getElementById('app').classList.remove('ready');
+      document.getElementById('loginForm').reset();
+      boot();
+    });
+
+    /* ---------------------------------------------------------
+       TAB ROUTING
+       --------------------------------------------------------- */
+    const viewMeta = {
+      overview: { title: 'Property Overview', subtitle: 'Occupancy, rent roll, and collections' },
+      tenants: { title: 'Tenants & Leases', subtitle: 'Add, edit, and manage your tenant directory' },
+      payments: { title: 'Rent Collections', subtitle: 'Record payments and review the receipts ledger' },
+      staff: { title: 'Staff Accounts', subtitle: 'Manage who can access this dashboard' },
+      settings: { title: 'Business Settings', subtitle: 'Update your business name' }
+    };
+
+    function activateTab(tabKey) {
+      const isOwner = ME && ME.role === 'owner';
+      if ((tabKey === 'staff' || tabKey === 'settings') && !isOwner) tabKey = 'overview';
+      const key = viewMeta[tabKey] ? tabKey : 'overview';
+
+      document.querySelectorAll('.nav-link[data-tab]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === key);
+      });
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.toggle('is-active', sec.id === 'view-' + key);
+      });
+      document.getElementById('pageTitle').textContent = viewMeta[key].title;
+      document.getElementById('pageSubtitle').textContent = viewMeta[key].subtitle;
+      document.getElementById('topbarActions').style.display = (key === 'staff' || key === 'settings') ? 'none' : 'flex';
+      document.getElementById('sidebarNav').classList.remove('mobile-open');
+    }
+
+    document.querySelectorAll('.nav-link[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-tab');
+        history.pushState(null, '', '#' + key);
+        activateTab(key);
+      });
+    });
+    window.addEventListener('hashchange', () => activateTab(location.hash.replace('#', '')));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebarNav').classList.toggle('mobile-open');
+    });
+
+    /* ---------------------------------------------------------
+       RENT STATUS LOGIC
+       --------------------------------------------------------- */
+    function tenantPaymentInfo(tenantId) {
+      const rows = PAYMENTS.filter((p) => p.tenant_id === tenantId);
+      if (!rows.length) return { latest: null, status: 'overdue' };
+      rows.sort((a, b) => a.end_date < b.end_date ? 1 : -1);
+      const latest = rows[0];
+      const today = todayISO();
+      const graceEnd = new Date(latest.end_date + 'T00:00:00');
+      graceEnd.setDate(graceEnd.getDate() + 7);
+      let status;
+      if (latest.end_date >= today) status = 'paid';
+      else if (todayISO() <= graceEnd.toISOString().split('T')[0]) status = 'pending';
+      else status = 'overdue';
+      return { latest, status };
+    }
+
+    function statusLabel(status) {
+      return status === 'paid' ? 'Current' : status === 'pending' ? 'Due Soon' : 'Overdue';
+    }
+
+    /* ---------------------------------------------------------
+       OVERVIEW TAB
+       --------------------------------------------------------- */
+    let overviewFilter = 'all';
+
+    function renderOverview() {
+      const tbody = document.querySelector('#overviewTable tbody');
+      tbody.innerHTML = '';
+      document.getElementById('overviewEmpty').style.display = TENANTS.length ? 'none' : 'block';
+
+      let overdueCount = 0;
+      let expectedTotal = 0;
+      const thisMonth = todayISO().slice(0, 7);
+      const collectedThisMonth = PAYMENTS.filter((p) => p.paid_on.slice(0, 7) === thisMonth)
+        .reduce((sum, p) => sum + p.amount, 0);
+
+      TENANTS.forEach((t) => {
+        expectedTotal += t.monthly_rent;
+        const { latest, status } = tenantPaymentInfo(t.id);
+        if (status === 'overdue') overdueCount++;
+        if (overviewFilter !== 'all' && overviewFilter !== status) return;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><span class="unit-name">House ' + escapeHtml(t.house_number) + '</span></td>' +
+          '<td><span class="unit-name">' + escapeHtml(tenantFullName(t)) + '</span><span class="unit-sub">' + escapeHtml(t.phone || '') + '</span></td>' +
+          '<td><strong>' + fmtMoney(t.monthly_rent) + '</strong></td>' +
+          '<td>' + (latest ? fmtDate(latest.end_date) : 'Never paid') + '</td>' +
+          '<td><span class="status-badge status-' + (status === 'paid' ? 'paid' : status === 'pending' ? 'pending' : 'overdue') + '">' + statusLabel(status) + '</span></td>';
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('kpiTenants').textContent = TENANTS.length;
+      document.getElementById('kpiCollected').textContent = fmtMoney(collectedThisMonth);
+      document.getElementById('kpiOverdue').textContent = overdueCount;
+      document.getElementById('kpiExpected').textContent = fmtMoney(expectedTotal);
+      document.getElementById('kpiOverdueTrend').textContent = overdueCount ? (overdueCount + ' tenant' + (overdueCount === 1 ? '' : 's') + ' behind') : 'All caught up';
+    }
+
+    document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#overviewStatusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        overviewFilter = btn.getAttribute('data-filter');
+        renderOverview();
+      });
+    });
+
+    function tenantFullName(t) { return [t.first_name, t.second_name, t.last_name].filter(Boolean).join(' '); }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    /* ---------------------------------------------------------
+       TENANTS TAB
+       --------------------------------------------------------- */
+    function renderTenantsTable() {
+      const tbody = document.querySelector('#tenantsTable tbody');
+      const query = (document.getElementById('tenantSearchInput').value || '').toLowerCase().trim();
+      tbody.innerHTML = '';
+      const isOwner = ME && ME.role === 'owner';
+
+      const filtered = TENANTS.filter((t) => {
+        const haystack = (tenantFullName(t) + ' ' + t.house_number + ' ' + t.id_number).toLowerCase();
+        return haystack.includes(query);
+      });
+
+      document.getElementById('tenantsEmpty').style.display = filtered.length ? 'none' : 'block';
+
+      filtered.forEach((t) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(tenantFullName(t)) + '</strong></td>' +
+          '<td>House ' + escapeHtml(t.house_number) + '</td>' +
+          '<td>' + escapeHtml(t.id_type) + '<br><span class="unit-sub">' + escapeHtml(t.id_number) + '</span></td>' +
+          '<td>' + escapeHtml(t.phone || '—') + '</td>' +
+          '<td><strong>' + fmtMoney(t.monthly_rent) + '</strong></td>' +
+          '<td class="row-actions"></td>';
+        const actions = tr.querySelector('.row-actions');
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button'; editBtn.className = 'btn-secondary btn-sm'; editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openTenantDrawer(t));
+        actions.appendChild(editBtn);
+        if (isOwner) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'btn-danger btn-sm'; delBtn.style.marginLeft = '0.4rem'; delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => deleteTenant(t));
+          actions.appendChild(delBtn);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('tenantSearchInput').addEventListener('input', renderTenantsTable);
+
+    async function deleteTenant(t) {
+      if (!confirm('Remove ' + tenantFullName(t) + ' and all their payment history? This cannot be undone.')) return;
+      try {
+        await api('/api/tenants/' + t.id, { method: 'DELETE' });
+        await loadTenants();
+        await loadPayments();
+        renderTenantsTable();
+        renderOverview();
+        renderLedger();
+        populatePaymentTenantSelect();
+        showToast('Tenant removed.');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    /* Tenant drawer */
+    const tenantDrawer = document.getElementById('tenantDrawer');
+    const tenantBackdrop = document.getElementById('tenantBackdrop');
+    const tenantForm = document.getElementById('tenantForm');
+
+    function openTenantDrawer(tenant) {
+      document.getElementById('tenantFormError').classList.remove('show');
+      tenantForm.reset();
+      document.getElementById('tenantIdInput').value = tenant ? tenant.id : '';
+      document.getElementById('tenantDrawerTitle').textContent = tenant ? 'Edit Tenant' : 'Add Tenant';
+      document.getElementById('tenantSubmitBtn').textContent = tenant ? 'Save Changes' : 'Save Tenant';
+      if (tenant) {
+        document.getElementById('tenantFirstName').value = tenant.first_name;
+        document.getElementById('tenantSecondName').value = tenant.second_name;
+        document.getElementById('tenantLastName').value = tenant.last_name;
+        document.getElementById('tenantIdType').value = tenant.id_type;
+        document.getElementById('tenantIdNumber').value = tenant.id_number;
+        document.getElementById('tenantHouseNumber').value = tenant.house_number;
+        document.getElementById('tenantPhone').value = tenant.phone || '';
+        document.getElementById('tenantMonthlyRent').value = tenant.monthly_rent;
+      }
+      tenantDrawer.classList.add('is-open');
+      tenantBackdrop.classList.add('is-open');
+    }
+    function closeTenantDrawer() {
+      tenantDrawer.classList.remove('is-open');
+      tenantBackdrop.classList.remove('is-open');
+    }
+    document.querySelectorAll('[data-open-tenant]').forEach((btn) => btn.addEventListener('click', () => openTenantDrawer(null)));
+    document.getElementById('closeTenantDrawerBtn').addEventListener('click', closeTenantDrawer);
+    document.getElementById('cancelTenantDrawerBtn').addEventListener('click', closeTenantDrawer);
+    tenantBackdrop.addEventListener('click', closeTenantDrawer);
+
+    tenantForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('tenantFormError');
+      errBox.classList.remove('show');
+      const btn = document.getElementById('tenantSubmitBtn');
+      btn.disabled = true;
+      const payload = {
+        first_name: document.getElementById('tenantFirstName').value.trim(),
+        second_name: document.getElementById('tenantSecondName').value.trim(),
+        last_name: document.getElementById('tenantLastName').value.trim(),
+        id_type: document.getElementById('tenantIdType').value,
+        id_number: document.getElementById('tenantIdNumber').value.trim(),
+        house_number: document.getElementById('tenantHouseNumber').value.trim(),
+        phone: document.getElementById('tenantPhone').value.trim(),
+        monthly_rent: Number(document.getElementById('tenantMonthlyRent').value)
+      };
+      const existingId = document.getElementById('tenantIdInput').value;
+      try {
+        if (existingId) {
+          await api('/api/tenants/' + existingId, { method: 'PUT', body: JSON.stringify(payload) });
+        } else {
+          await api('/api/tenants', { method: 'POST', body: JSON.stringify(payload) });
+        }
+        await loadTenants();
+        renderTenantsTable();
+        renderOverview();
+        populatePaymentTenantSelect();
+        closeTenantDrawer();
+        showToast(existingId ? 'Tenant updated.' : 'Tenant added.');
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* ---------------------------------------------------------
+       PAYMENTS TAB
+       --------------------------------------------------------- */
+    function renderLedger() {
+      const tbody = document.querySelector('#ledgerTable tbody');
+      tbody.innerHTML = '';
+      document.getElementById('paymentsEmpty').style.display = PAYMENTS.length ? 'none' : 'block';
+      const isOwner = ME && ME.role === 'owner';
+      const tenantsById = Object.fromEntries(TENANTS.map((t) => [t.id, t]));
+
+      PAYMENTS.forEach((p) => {
+        const t = tenantsById[p.tenant_id];
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(p.receipt_no || ('#' + p.id)) + '</strong></td>' +
+          '<td>' + fmtDate(p.paid_on) + '</td>' +
+          '<td>' + (t ? escapeHtml(tenantFullName(t)) + ' &bull; House ' + escapeHtml(t.house_number) : '<span class="unit-sub">Tenant removed</span>') + '</td>' +
+          '<td>' + fmtDate(p.start_date) + ' – ' + fmtDate(p.end_date) + '<br><span class="unit-sub">' + p.months + ' months</span></td>' +
+          '<td><strong>' + fmtMoney(p.amount) + '</strong></td>' +
+          '<td>' + escapeHtml(p.created_by || '—') + '</td>' +
+          '<td class="row-actions"></td>';
+        if (isOwner) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'btn-danger btn-sm'; delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => deletePayment(p));
+          tr.querySelector('.row-actions').appendChild(delBtn);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function deletePayment(p) {
+      if (!confirm('Delete receipt ' + (p.receipt_no || p.id) + '? This cannot be undone.')) return;
+      try {
+        await api('/api/payments/' + p.id, { method: 'DELETE' });
+        await loadPayments();
+        renderLedger();
+        renderOverview();
+        showToast('Payment deleted.');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    /* Payment drawer */
+    const paymentDrawer = document.getElementById('paymentDrawer');
+    const paymentBackdrop = document.getElementById('paymentBackdrop');
+    const paymentForm = document.getElementById('recordPaymentForm');
+    const paymentTenantSelect = document.getElementById('paymentTenantSelect');
+
+    function populatePaymentTenantSelect() {
+      const current = paymentTenantSelect.value;
+      paymentTenantSelect.innerHTML = '<option value="" disabled selected>Select a tenant...</option>';
+      TENANTS.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = 'House ' + t.house_number + ' — ' + tenantFullName(t);
+        opt.setAttribute('data-rent', t.monthly_rent);
+        paymentTenantSelect.appendChild(opt);
+      });
+      if (current) paymentTenantSelect.value = current;
+    }
+
+    function openPaymentDrawer() {
+      document.getElementById('paymentFormError').classList.remove('show');
+      paymentForm.reset();
+      populatePaymentTenantSelect();
+      document.getElementById('paymentDateInput').value = todayISO();
+      document.getElementById('paymentStartInput').value = todayISO();
+      paymentDrawer.classList.add('is-open');
+      paymentBackdrop.classList.add('is-open');
+    }
+    function closePaymentDrawer() {
+      paymentDrawer.classList.remove('is-open');
+      paymentBackdrop.classList.remove('is-open');
+    }
+    document.querySelectorAll('[data-open-payment]').forEach((btn) => btn.addEventListener('click', openPaymentDrawer));
+    document.getElementById('closePaymentDrawerBtn').addEventListener('click', closePaymentDrawer);
+    document.getElementById('cancelPaymentDrawerBtn').addEventListener('click', closePaymentDrawer);
+    paymentBackdrop.addEventListener('click', closePaymentDrawer);
+
+    paymentTenantSelect.addEventListener('change', () => {
+      const opt = paymentTenantSelect.options[paymentTenantSelect.selectedIndex];
+      const rent = opt.getAttribute('data-rent');
+      if (rent) document.getElementById('paymentAmountInput').value = rent;
+    });
+
+    paymentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('paymentFormError');
+      errBox.classList.remove('show');
+      const btn = document.getElementById('paymentSubmitBtn');
+      btn.disabled = true;
+      const payload = {
+        tenant_id: Number(paymentTenantSelect.value),
+        paid_on: document.getElementById('paymentDateInput').value,
+        start_date: document.getElementById('paymentStartInput').value,
+        months: Number(document.getElementById('paymentMonthsSelect').value),
+        amount: Number(document.getElementById('paymentAmountInput').value)
+      };
+      try {
+        const p = await api('/api/payments', { method: 'POST', body: JSON.stringify(payload) });
+        await loadPayments();
+        renderLedger();
+        renderOverview();
+        closePaymentDrawer();
+        showToast('Recorded ' + fmtMoney(p.amount) + ' — receipt ' + p.receipt_no);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* ---------------------------------------------------------
+       STAFF TAB (owner only)
+       --------------------------------------------------------- */
+    function renderStaffTable() {
+      const tbody = document.querySelector('#staffTable tbody');
+      tbody.innerHTML = '';
+      STAFF.forEach((u) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(u.username) + '</strong>' + (u.id === (ME && 0) ? '' : '') + '</td>' +
+          '<td style="text-transform:capitalize;">' + escapeHtml(u.role) + '</td>' +
+          '<td><span class="status-badge ' + (u.active ? 'status-paid' : 'status-overdue') + '">' + (u.active ? 'Active' : 'Disabled') + '</span></td>' +
+          '<td class="row-actions"></td>';
+        const isSelf = ME && u.username === ME.username;
+        if (!isSelf) {
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = u.active ? 'btn-danger btn-sm' : 'btn-secondary btn-sm';
+          toggleBtn.textContent = u.active ? 'Disable' : 'Enable';
+          toggleBtn.addEventListener('click', () => toggleStaff(u));
+          tr.querySelector('.row-actions').appendChild(toggleBtn);
+        } else {
+          tr.querySelector('.row-actions').innerHTML = '<span class="unit-sub">You</span>';
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function toggleStaff(u) {
+      try {
+        await api('/api/users/' + u.id + '/toggle', { method: 'POST' });
+        await loadStaff();
+        renderStaffTable();
+        showToast(u.active ? 'Account disabled.' : 'Account enabled.');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    const staffDrawer = document.getElementById('staffDrawer');
+    const staffBackdrop = document.getElementById('staffBackdrop');
+    const staffForm = document.getElementById('staffForm');
+
+    function openStaffDrawer() {
+      document.getElementById('staffFormError').classList.remove('show');
+      staffForm.reset();
+      staffDrawer.classList.add('is-open');
+      staffBackdrop.classList.add('is-open');
+    }
+    function closeStaffDrawer() {
+      staffDrawer.classList.remove('is-open');
+      staffBackdrop.classList.remove('is-open');
+    }
+    document.querySelectorAll('[data-open-staff]').forEach((btn) => btn.addEventListener('click', openStaffDrawer));
+    document.getElementById('closeStaffDrawerBtn').addEventListener('click', closeStaffDrawer);
+    document.getElementById('cancelStaffDrawerBtn').addEventListener('click', closeStaffDrawer);
+    staffBackdrop.addEventListener('click', closeStaffDrawer);
+
+    staffForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('staffFormError');
+      errBox.classList.remove('show');
+      const btn = document.getElementById('staffSubmitBtn');
+      btn.disabled = true;
+      try {
+        await api('/api/users', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('staffUsername').value.trim(),
+            password: document.getElementById('staffPassword').value
+          })
+        });
+        await loadStaff();
+        renderStaffTable();
+        closeStaffDrawer();
+        showToast('Staff account created.');
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* Hook staff tab activation to render on demand */
+    const origActivateTab = activateTab;
+    document.querySelectorAll('.nav-link[data-tab="staff"]').forEach((btn) => {
+      btn.addEventListener('click', renderStaffTable);
+    });
+
+    /* ---------------------------------------------------------
+       SETTINGS TAB (owner only)
+       --------------------------------------------------------- */
+    document.getElementById('businessForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        const name = document.getElementById('businessNameInput').value.trim();
+        await api('/api/business', { method: 'PUT', body: JSON.stringify({ business: name }) });
+        ME.business = name;
+        document.getElementById('sidebarBusinessName').textContent = name;
+        document.getElementById('mobileBusinessName').textContent = name + '.';
+        showToast('Business name updated.');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* ---------------------------------------------------------
+       KEYBOARD: close any open drawer on Escape
+       --------------------------------------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (paymentDrawer.classList.contains('is-open')) closePaymentDrawer();
+      if (tenantDrawer.classList.contains('is-open')) closeTenantDrawer();
+      if (staffDrawer.classList.contains('is-open')) closeStaffDrawer();
+    });
+
+    boot();
+  })();
   </script>
 </body>
 </html>
